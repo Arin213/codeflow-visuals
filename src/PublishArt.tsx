@@ -1386,3 +1386,209 @@ export const ThumbUseState: React.FC = () => (
         </div>
     </AbsoluteFill>
 );
+
+export const ThumbHttp: React.FC = () => (
+    <AbsoluteFill style={{ background: paperBackground, overflow: "hidden" }}>
+        {/* kicker */}
+        <div
+            style={{
+                position: "absolute",
+                left: 58,
+                top: 40,
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 30,
+                letterSpacing: 1,
+                color: "#6B6357",
+            }}
+        >
+            the web, in slow motion
+        </div>
+
+        {/* ① the three letters */}
+        <div style={{ position: "absolute", left: 58, top: 96 }}>
+            <ChunkyLabel fontSize={104} color={BLUE} underline>
+                HTTP
+            </ChunkyLabel>
+        </div>
+        <div
+            style={{
+                position: "absolute",
+                left: 64,
+                top: 226,
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 32,
+                color: "#6B6357",
+                transform: "rotate(-1.5deg)",
+            }}
+        >
+            what actually happens
+        </div>
+
+        {/* code scrap: the URL */}
+        <div
+            style={{
+                position: "absolute",
+                left: 58,
+                top: 300,
+                width: 470,
+                height: 250,
+                ...sheetBase(470),
+                padding: "18px 24px",
+                transform: "rotate(-1.2deg)",
+            }}
+        >
+            <div style={{ fontFamily: HAND, fontWeight: 700, fontSize: 27, color: "#6B6357" }}>
+                your browser only knows
+            </div>
+            <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 38, color: INK, marginTop: 12 }}>
+                example.com
+            </div>
+            <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, color: "#6B6357", marginTop: 12 }}>
+                {"// a name, not a place"}
+            </div>
+        </div>
+
+        {/* "no address!" badge on the scrap */}
+        <div
+            style={{
+                position: "absolute",
+                left: 110,
+                top: 545,
+                padding: "8px 20px",
+                background: "#FBE9E6",
+                border: `5px solid ${RED}`,
+                borderRadius: "18px 8px 14px 9px / 9px 14px 8px 18px",
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 34,
+                color: RED,
+                transform: "rotate(-6deg)",
+                boxShadow: "5px 6px 0 rgba(47,42,38,0.14)",
+            }}
+        >
+            no address!
+        </div>
+
+        {/* hand-drawn arrow */}
+        <div
+            style={{
+                position: "absolute",
+                left: 545,
+                top: 372,
+                width: 170,
+                height: 80,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 2,
+            }}
+        >
+            <svg viewBox="0 0 170 40" style={{ width: 170, height: 40 }}>
+                <path
+                    d="M 6 20 C 60 12, 108 28, 148 20 M 128 8 L 156 20 L 128 32"
+                    fill="none"
+                    stroke={INK}
+                    strokeWidth={8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </svg>
+            <div
+                style={{
+                    fontFamily: HAND,
+                    fontWeight: 700,
+                    fontSize: 25,
+                    color: "#6B6357",
+                    transform: "rotate(-2deg)",
+                    whiteSpace: "nowrap",
+                }}
+            >
+                asks DNS
+            </div>
+        </div>
+
+        {/* ② the address that comes back */}
+        <div style={{ position: "absolute", left: 742, top: 100 }}>
+            <ChunkyLabel fontSize={62} color={GREEN} underline>
+                DNS
+            </ChunkyLabel>
+        </div>
+        <div
+            style={{
+                position: "absolute",
+                left: 748,
+                top: 216,
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 32,
+                color: "#6B6357",
+                transform: "rotate(1deg)",
+            }}
+        >
+            the internet&apos;s phone book
+        </div>
+
+        {/* scrap note: the answer */}
+        <div
+            style={{
+                position: "absolute",
+                left: 742,
+                top: 300,
+                width: 470,
+                height: 250,
+                ...sheetBase(470),
+                padding: "18px 24px",
+                transform: "rotate(1.2deg)",
+            }}
+        >
+            <div style={{ fontFamily: HAND, fontWeight: 700, fontSize: 27, color: "#6B6357" }}>
+                it answers with
+            </div>
+            <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 36, color: INK, marginTop: 12 }}>
+                93.184.216.34
+            </div>
+            <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 40, color: GREEN, marginTop: 12, letterSpacing: 2 }}>
+                ~30 ms
+            </div>
+        </div>
+
+        {/* "the address!" badge on the scrap */}
+        <div
+            style={{
+                position: "absolute",
+                left: 1006,
+                top: 512,
+                padding: "8px 18px",
+                background: "#E7F0E4",
+                border: `5px solid ${GREEN}`,
+                borderRadius: "18px 8px 14px 9px / 9px 14px 8px 18px",
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 32,
+                color: GREEN,
+                transform: "rotate(-7deg)",
+                boxShadow: "5px 6px 0 rgba(47,42,38,0.14)",
+                whiteSpace: "nowrap",
+            }}
+        >
+            the address!
+        </div>
+
+        {/* bottom tagline */}
+        <div
+            style={{
+                position: "absolute",
+                left: 58,
+                bottom: 26,
+                fontFamily: HAND,
+                fontWeight: 700,
+                fontSize: 28,
+                color: "#6B6357",
+            }}
+        >
+            nine stages. about 400 milliseconds.
+        </div>
+    </AbsoluteFill>
+);
