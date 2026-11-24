@@ -1,0 +1,62 @@
+{
+ "lines": [
+  {
+   "text": "Your internet is fast. So why does the page still feel slow?",
+   "s": 0.55,
+   "e": 4.15
+  },
+  {
+   "text": "Every request is a round trip. Out, then back.",
+   "s": 4.31,
+   "e": 7.622
+  },
+  {
+   "text": "Fifty milliseconds each way. One hundred per trip.",
+   "s": 7.782,
+   "e": 11.022
+  },
+  {
+   "text": "DNS, thirty. TCP, one hundred. TLS, another hundred.",
+   "s": 11.182,
+   "e": 16.198
+  },
+  {
+   "text": "The request itself, another hundred. Server thinking, fifty.",
+   "s": 16.358,
+   "e": 20.222
+  },
+  {
+   "text": "Just under four hundred milliseconds, and nothing is drawn yet.",
+   "s": 20.382,
+   "e": 24.126
+  },
+  {
+   "text": "Now move the server to the United States, and the user to Nepal.",
+   "s": 24.286,
+   "e": 28.078
+  },
+  {
+   "text": "Every one of those trips crosses an ocean.",
+   "s": 28.238,
+   "e": 30.686
+  },
+  {
+   "text": "That is latency. Distance, not bandwidth.",
+   "s": 30.846,
+   "e": 33.75
+  },
+  {
+   "text": "Which is exactly why CDNs exist.",
+   "s": 33.91,
+   "e": 36.43
+  },
+  {
+   "text": "A copy of your data, kilometres away instead of continents.",
+   "s": 36.59,
+   "e": 40.334
+  }
+ ],
+ "duration": 40.634,
+ "sr": 48000,
+ "fps": 30
+}

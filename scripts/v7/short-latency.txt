@@ -1,0 +1,11 @@
+Your internet is fast. So why does the page still feel slow?
+Every request is a round trip. Out, then back.
+Fifty milliseconds each way. One hundred per trip.
+DNS, thirty. TCP, one hundred. TLS, another hundred.
+The request itself, another hundred. Server thinking, fifty.
+Just under four hundred milliseconds, and nothing is drawn yet.
+Now move the server to the United States, and the user to Nepal.
+Every one of those trips crosses an ocean.
+That is latency. Distance, not bandwidth.
+Which is exactly why CDNs exist.
+A copy of your data, kilometres away instead of continents.

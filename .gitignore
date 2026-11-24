@@ -26,3 +26,11 @@ sample/
 # Parallel agent workspace (Claude Code build) + RTK tool state — local only
 .work/
 .rtk/
+
+# V7 voice clone (private - never commit) + generated TTS audio (regenerate via scripts)
+scripts/v7/lim-voice.safetensors
+scripts/v7/*.wav
+scripts/v7/*.mp3
+scripts/v7/sh/**/*.wav
+scripts/v7/sh/**/*.mp3
+

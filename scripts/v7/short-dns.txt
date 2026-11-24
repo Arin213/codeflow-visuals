@@ -1,0 +1,9 @@
+You typed example dot com. Your browser has no idea where that is.
+Computers do not use names. They use numbers. IP addresses.
+So the browser asks DNS. The internet's phone book.
+You give it a name. It returns a number.
+Ninety three dot one eight four dot two one six dot thirty four.
+Your browser caches that answer. Your operating system caches it too.
+Which is why the second visit feels faster.
+But cached answers expire. It is called time to live.
+Every page load starts with this lookup.

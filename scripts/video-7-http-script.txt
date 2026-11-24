@@ -1,0 +1,98 @@
+You type an address, press enter, and the page appears.
+But between the keypress and the pixels, a whole journey happens.
+Four protocols, several computers, a few hundred milliseconds.
+Let's follow one request all the way.
+The URL is https, colon slash slash, www dot example dot com, slash products.
+Three parts matter. The protocol, https.
+The domain, www dot example dot com.
+The path, slash products.
+The protocol says how to speak. The domain says who to ask. The path says what you want.
+Your browser knows the site and the resource, but not where that server lives.
+Computers find each other by IP address, not by name.
+So the browser asks DNS, the internet's phone book.
+You give a name. It returns a number.
+Example dot com might resolve to ninety three dot one eight four dot two one six dot thirty four.
+Browser, operating system, and resolver all cache the answer.
+So the first visit pays the lookup, later visits skip it.
+Cached answers expire on a timer, called time to live.
+Now the browser has an address, but a connection still has to be built.
+First, TCP. Bytes arrive in order, with no gaps.
+It starts with a three way handshake.
+Client sends SYN. I want to connect.
+Server answers SYN ACK. I heard you, here is mine.
+Client replies ACK. Connected.
+Three messages, one round trip, before any data moves.
+The payoff is reliability. Lost packets get resent.
+Then TLS, because the address is https.
+It encrypts the conversation, and proves the server's identity.
+Your password never crosses the network in plain text.
+That costs another round trip, or two.
+Connection ready. Now the request.
+A plain HTTP request is just text.
+GET slash products, HTTP slash one point one.
+Host, www dot example dot com. Accept, application slash json.
+GET means give me data. POST creates. PUT replaces. DELETE removes.
+Send me the product list from this host, as JSON.
+And the request travels to that IP address.
+The server receives it, and routes it.
+A framework like Express matches the path, and a handler runs.
+The handler asks for the products.
+But they do not live in memory. They live in a database.
+So the backend sends a query.
+Select star from products. Give me every row.
+The database scans the table, and builds a result.
+Laptop, mouse, keyboard, each with a price.
+Those rows come back, and the server turns them into JSON.
+Notice this. The browser never talks to the database.
+That hop is where security lives. Authentication, permissions, validation.
+If browsers could query databases, any user could read any table.
+Now the response goes back.
+HTTP slash one point one, two hundred OK.
+Two hundred is success. Two hundred and one, created.
+Four hundred, bad request. Four hundred and one, not authenticated.
+Four hundred and three, not allowed. Four hundred and four, not found.
+Five hundred, the server broke.
+Headers describe the response. Content type, application slash json.
+The body carries the payload.
+Back in the browser, the hard part starts.
+HTML is parsed into a tree, the DOM.
+CSS becomes the CSSOM.
+Together they form the render tree, only what will be drawn.
+Layout decides where every box goes.
+Paint fills in the pixels.
+The compositor puts the layers on screen.
+If JavaScript fetched this data, it updates the UI without a reload.
+So why did any of that take time?
+The unit is the round trip. One request out, one response back.
+About a hundred milliseconds per trip, if each way is fifty.
+DNS, thirty, if uncached. TCP handshake, about a hundred.
+TLS, another hundred. Request and response, another hundred.
+Server processing, fifty.
+Nearly four hundred milliseconds, before anything is drawn.
+Illustrative numbers. Real lesson.
+Where does page load time go?
+DNS fifteen percent. Connection and TLS twenty five.
+Network transfer twenty. Server processing twenty.
+Database ten. Browser rendering ten.
+Case one. The database is slow.
+Everything else is healthy, but the query takes five seconds.
+Missing index, heavy join, too much data.
+Fix the query, add an index, cache, paginate.
+A fast network cannot save a slow query.
+Case two. The user is far from the server.
+Nepal, and a server in the United States.
+Every round trip crosses an ocean. That is latency.
+That is why CDNs exist. A copy sits near the user.
+The request travels kilometres instead of continents.
+Browser, DNS, TCP, TLS, request, server, database, response, render.
+Nine stages. One page.
+Every stage has a question worth asking.
+Why is it here? What breaks if it disappears?
+Question one. Who finds the IP for a domain name?
+DNS, translating names into addresses.
+Question two. Why does the backend talk to the database?
+To read, write, update, or delete data, safely.
+Question three. Why is a distant server slow?
+Latency. The time light needs to cross the distance.
+One URL, nine stages, a few hundred milliseconds.
+Next time a page loads, you will know what is behind it.

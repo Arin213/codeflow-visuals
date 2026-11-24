@@ -1,0 +1,57 @@
+{
+ "lines": [
+  {
+   "text": "Before your page loads, your browser has to open a connection.",
+   "s": 0.55,
+   "e": 4.054
+  },
+  {
+   "text": "Not one byte of the site moves until three messages are exchanged.",
+   "s": 4.214,
+   "e": 8.198
+  },
+  {
+   "text": "SYN. I want to connect.",
+   "s": 8.358,
+   "e": 10.206
+  },
+  {
+   "text": "SYN ACK. I heard you. Here is mine.",
+   "s": 10.366,
+   "e": 13.006
+  },
+  {
+   "text": "ACK. Connected.",
+   "s": 13.166,
+   "e": 14.678
+  },
+  {
+   "text": "Two of those crossed the network before any real data.",
+   "s": 14.838,
+   "e": 18.102
+  },
+  {
+   "text": "Then TLS, because the address is https.",
+   "s": 18.262,
+   "e": 22.126
+  },
+  {
+   "text": "It encrypts everything, and proves the server is who it claims.",
+   "s": 22.286,
+   "e": 26.198
+  },
+  {
+   "text": "Your password never crosses the network in plain text.",
+   "s": 26.358,
+   "e": 29.766
+  },
+  {
+   "text": "All of that, before the request even leaves.",
+   "s": 29.926,
+   "e": 32.854
+  }
+ ],
+ "duration": 33.154,
+ "sr": 48000,
+ "fps": 30
+}

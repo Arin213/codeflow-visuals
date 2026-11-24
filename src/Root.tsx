@@ -38,6 +38,15 @@ import {
   DUR_FIRST as V6_FIRST,
   DUR_SECOND as V6_SECOND,
 } from "./videos/video-6-use-state/Film";
+import { V7Film, DUR_FILM as V7_DURATION } from "./videos/video-7-http/Film";
+import {
+  V7ShortDns,
+  V7ShortTcp,
+  V7ShortLatency,
+  DUR_DNS as V7S_DNS,
+  DUR_TCP as V7S_TCP,
+  DUR_LATENCY as V7S_LATENCY,
+} from "./videos/video-7-shorts/Film";
 import {
   ChannelBanner,
   ThumbFunctionExec,
@@ -243,6 +252,43 @@ export const RemotionRoot: React.FC = () => {
           id="ShortScopeFBV2"
           component={ShortScopeFBV2}
           durationInFrames={FB_FRAMES_V2}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      {/* Video #7 — "How an HTTP Request Travels" */}
+      <Folder name="Video-7-HTTP">
+        <Composition
+          id="V7Film"
+          component={V7Film}
+          durationInFrames={V7_DURATION}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+      </Folder>
+      <Folder name="Video-7-Shorts">
+        <Composition
+          id="V7ShortDns"
+          component={V7ShortDns}
+          durationInFrames={V7S_DNS}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="V7ShortTcp"
+          component={V7ShortTcp}
+          durationInFrames={V7S_TCP}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="V7ShortLatency"
+          component={V7ShortLatency}
+          durationInFrames={V7S_LATENCY}
           fps={30}
           width={1080}
           height={1920}

@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "text": "You typed example dot com. Your browser has no idea where that is.",
+   "s": 0.55,
+   "e": 4.558
+  },
+  {
+   "text": "Computers do not use names. They use numbers. IP addresses.",
+   "s": 4.718,
+   "e": 9.086
+  },
+  {
+   "text": "So the browser asks DNS. The internet's phone book.",
+   "s": 9.246,
+   "e": 12.798
+  },
+  {
+   "text": "You give it a name. It returns a number.",
+   "s": 12.958,
+   "e": 15.334
+  },
+  {
+   "text": "Ninety three dot one eight four dot two one six dot thirty four.",
+   "s": 15.494,
+   "e": 19.862
+  },
+  {
+   "text": "Your browser caches that answer. Your operating system caches it too.",
+   "s": 20.022,
+   "e": 24.006
+  },
+  {
+   "text": "Which is why the second visit feels faster.",
+   "s": 24.166,
+   "e": 26.566
+  },
+  {
+   "text": "But cached answers expire. It is called time to live.",
+   "s": 26.726,
+   "e": 30.134
+  },
+  {
+   "text": "Every page load starts with this lookup.",
+   "s": 30.294,
+   "e": 32.598
+  }
+ ],
+ "duration": 32.898,
+ "sr": 48000,
+ "fps": 30
+}

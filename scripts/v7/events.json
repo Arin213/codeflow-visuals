@@ -1,0 +1,674 @@
+{
+ "sentences": [
+  {
+   "text": "You type an address, press enter, and the page appears.",
+   "start": 0.05,
+   "end": 3.485577
+  },
+  {
+   "text": "But between the keypress and the pixels, a whole journey happens.",
+   "start": 3.485577,
+   "end": 7.4158656
+  },
+  {
+   "text": "Four protocols, several computers, a few hundred milliseconds.",
+   "start": 7.4158656,
+   "end": 11.2980772
+  },
+  {
+   "text": "Let's follow one request all the way.",
+   "start": 11.2980773,
+   "end": 13.5456735
+  },
+  {
+   "text": "The URL is https, colon slash slash, www dot example dot com, slash products.",
+   "start": 13.5456735,
+   "end": 21.1538468
+  },
+  {
+   "text": "Three parts matter.",
+   "start": 21.1538469,
+   "end": 22.3918277
+  },
+  {
+   "text": "The protocol, https.",
+   "start": 22.3918277,
+   "end": 24.6033662
+  },
+  {
+   "text": "The domain, www dot example dot com. The path, slash products.",
+   "start": 24.6033662,
+   "end": 29.9278856
+  },
+  {
+   "text": "The protocol says how to speak.",
+   "start": 30.026,
+   "end": 31.7428269
+  },
+  {
+   "text": "The domain says who to ask.",
+   "start": 31.7428269,
+   "end": 33.5817692
+  },
+  {
+   "text": "The path says what you want.",
+   "start": 33.5817693,
+   "end": 35.0360962
+  },
+  {
+   "text": "Your browser knows the site and the resource, but not where that server lives.",
+   "start": 35.0360963,
+   "end": 39.2428272
+  },
+  {
+   "text": "Computers find each other by IP address, not by name.",
+   "start": 39.2428272,
+   "end": 42.7284042
+  },
+  {
+   "text": "So the browser asks DNS, the internet's phone book.",
+   "start": 42.7284043,
+   "end": 46.0577313
+  },
+  {
+   "text": "You give a name.",
+   "start": 46.0577313,
+   "end": 46.9952313
+  },
+  {
+   "text": "It returns a number.",
+   "start": 46.9952313,
+   "end": 48.305327500000004
+  },
+  {
+   "text": "Example dot com might resolve to ninety three dot one eight four dot two one six dot thirty four.",
+   "start": 48.305327500000004,
+   "end": 54.254846900000004
+  },
+  {
+   "text": "Browser, operating system, and resolver all cache the answer.",
+   "start": 54.254847,
+   "end": 58.2332125
+  },
+  {
+   "text": "So the first visit pays the lookup, later visits skip it.",
+   "start": 58.2332125,
+   "end": 61.5505203
+  },
+  {
+   "text": "Cached answers expire on a timer, called time to live.",
+   "start": 61.634,
+   "end": 64.96140390000001
+  },
+  {
+   "text": "Now the browser has an address, but a connection still has to be built.",
+   "start": 64.96140390000001,
+   "end": 68.8315963
+  },
+  {
+   "text": "First, TCP.",
+   "start": 68.83159640000001,
+   "end": 70.44217330000001
+  },
+  {
+   "text": "Bytes arrive in order, with no gaps.",
+   "start": 70.4421734,
+   "end": 72.9061157
+  },
+  {
+   "text": "It starts with a three way handshake.",
+   "start": 72.9061157,
+   "end": 74.9373657
+  },
+  {
+   "text": "Client sends SYN.",
+   "start": 74.93736580000001,
+   "end": 76.77630810000001
+  },
+  {
+   "text": "I want to connect.",
+   "start": 76.7763082,
+   "end": 77.8700582
+  },
+  {
+   "text": "Server answers SYN ACK.",
+   "start": 77.8700582,
+   "end": 80.45419290000001
+  },
+  {
+   "text": "I heard you, here is mine.",
+   "start": 80.45419290000001,
+   "end": 81.8484237
+  },
+  {
+   "text": "Client replies ACK.",
+   "start": 81.8484238,
+   "end": 83.5912123
+  },
+  {
+   "text": "Connected.",
+   "start": 83.5912123,
+   "end": 84.42053920000001
+  },
+  {
+   "text": "Three messages, one round trip, before any data moves.",
+   "start": 84.42053920000001,
+   "end": 88.3147701
+  },
+  {
+   "text": "The payoff is reliability.",
+   "start": 88.394,
+   "end": 90.41130770000001
+  },
+  {
+   "text": "Lost packets get resent.",
+   "start": 90.41130770000001,
+   "end": 92.03390390000001
+  },
+  {
+   "text": "Then TLS, because the address is https.",
+   "start": 92.03390390000001,
+   "end": 95.8319809
+  },
+  {
+   "text": "It encrypts the conversation, and proves the server's identity.",
+   "start": 95.83198100000001,
+   "end": 99.3896734
+  },
+  {
+   "text": "Your password never crosses the network in plain text.",
+   "start": 99.3896734,
+   "end": 102.74303890000002
+  },
+  {
+   "text": "That costs another round trip, or two.",
+   "start": 102.74303890000002,
+   "end": 105.0507312
+  },
+  {
+   "text": "Connection ready.",
+   "start": 105.05073130000001,
+   "end": 106.13246210000001
+  },
+  {
+   "text": "Now the request.",
+   "start": 106.13246210000001,
+   "end": 107.31034670000001
+  },
+  {
+   "text": "A plain HTTP request is just text.",
+   "start": 107.3103468,
+   "end": 110.3512122
+  },
+  {
+   "text": "GET slash products, HTTP slash one point one.",
+   "start": 110.35121230000001,
+   "end": 114.22140470000001
+  },
+  {
+   "text": "Host, www dot example dot com. Accept, application slash json.",
+   "start": 114.31400000000001,
+   "end": 120.00919250000001
+  },
+  {
+   "text": "GET means give me data.",
+   "start": 120.00919250000001,
+   "end": 121.28323100000001
+  },
+  {
+   "text": "POST creates.",
+   "start": 121.28323100000001,
+   "end": 122.42505790000001
+  },
+  {
+   "text": "PUT replaces.",
+   "start": 122.42505790000001,
+   "end": 123.59092330000001
+  },
+  {
+   "text": "DELETE removes.",
+   "start": 123.59092340000001,
+   "end": 124.8890003
+  },
+  {
+   "text": "Send me the product list from this host, as JSON.",
+   "start": 124.8890003,
+   "end": 128.1101542
+  },
+  {
+   "text": "And the request travels to that IP address.",
+   "start": 128.1101543,
+   "end": 130.7303467
+  },
+  {
+   "text": "The server receives it, and routes it.",
+   "start": 130.7303467,
+   "end": 132.9539044
+  },
+  {
+   "text": "A framework like Express matches the path, and a handler runs.",
+   "start": 132.95390450000002,
+   "end": 136.84813540000002
+  },
+  {
+   "text": "The handler asks for the products.",
+   "start": 136.84813540000002,
+   "end": 138.78323160000002
+  },
+  {
+   "text": "But they do not live in memory.",
+   "start": 138.78323160000002,
+   "end": 140.417847
+  },
+  {
+   "text": "They live in a database.",
+   "start": 140.41784710000002,
+   "end": 141.90823170000002
+  },
+  {
+   "text": "So the backend sends a query.",
+   "start": 141.98600000000002,
+   "end": 143.6427308
+  },
+  {
+   "text": "Select star from products.",
+   "start": 143.6427308,
+   "end": 145.3855193
+  },
+  {
+   "text": "Give me every row.",
+   "start": 145.3855193,
+   "end": 146.58744240000001
+  },
+  {
+   "text": "The database scans the table, and builds a result.",
+   "start": 146.58744240000001,
+   "end": 149.8807117
+  },
+  {
+   "text": "Laptop, mouse, keyboard, each with a price.",
+   "start": 149.8807118,
+   "end": 153.41436570000002
+  },
+  {
+   "text": "Those rows come back, and the server turns them into JSON.",
+   "start": 153.4143658,
+   "end": 157.20042360000002
+  },
+  {
+   "text": "Notice this.",
+   "start": 157.20042360000002,
+   "end": 158.1739813
+  },
+  {
+   "text": "The browser never talks to the database.",
+   "start": 158.1739813,
+   "end": 160.4936929
+  },
+  {
+   "text": "That hop is where security lives.",
+   "start": 160.4936929,
+   "end": 162.5489814
+  },
+  {
+   "text": "Authentication, permissions, validation.",
+   "start": 162.5489815,
+   "end": 165.3374431
+  },
+  {
+   "text": "If browsers could query databases, any user could read any table.",
+   "start": 165.3374431,
+   "end": 169.9287894
+  },
+  {
+   "text": "Now the response goes back.",
+   "start": 170.01800000000003,
+   "end": 171.59059620000002
+  },
+  {
+   "text": "HTTP slash one point one, two hundred OK.",
+   "start": 171.59059620000002,
+   "end": 175.11223090000001
+  },
+  {
+   "text": "Two hundred is success.",
+   "start": 175.11223090000001,
+   "end": 176.62665400000003
+  },
+  {
+   "text": "Two hundred and one, created.",
+   "start": 176.62665400000003,
+   "end": 178.59780790000002
+  },
+  {
+   "text": "Four hundred, bad request.",
+   "start": 178.59780800000001,
+   "end": 180.50886570000003
+  },
+  {
+   "text": "Four hundred and one, not authenticated.",
+   "start": 180.50886570000003,
+   "end": 183.0689619
+  },
+  {
+   "text": "Four hundred and three, not allowed.",
+   "start": 183.06896200000003,
+   "end": 185.20838510000002
+  },
+  {
+   "text": "Four hundred and four, not found.",
+   "start": 185.20838510000002,
+   "end": 187.34780820000003
+  },
+  {
+   "text": "Five hundred, the server broke.",
+   "start": 187.34780830000003,
+   "end": 189.31896220000002
+  },
+  {
+   "text": "Headers describe the response.",
+   "start": 189.31896220000002,
+   "end": 191.10982760000002
+  },
+  {
+   "text": "Content type, application slash json.",
+   "start": 191.10982760000002,
+   "end": 194.0184815
+  },
+  {
+   "text": "The body carries the payload.",
+   "start": 194.01848160000003,
+   "end": 195.653097
+  },
+  {
+   "text": "Back in the browser, the hard part starts.",
+   "start": 195.72200000000004,
+   "end": 198.13594230000004
+  },
+  {
+   "text": "HTML is parsed into a tree, the DOM. CSS becomes the CSSOM.",
+   "start": 198.13594230000004,
+   "end": 203.79700010000002
+  },
+  {
+   "text": "Together they form the render tree, only what will be drawn.",
+   "start": 203.7970002,
+   "end": 207.42680800000002
+  },
+  {
+   "text": "Layout decides where every box goes.",
+   "start": 207.42680810000002,
+   "end": 209.97488510000002
+  },
+  {
+   "text": "Paint fills in the pixels.",
+   "start": 209.97488510000002,
+   "end": 211.64555820000004
+  },
+  {
+   "text": "The compositor puts the layers on screen.",
+   "start": 211.64555820000004,
+   "end": 214.03738520000002
+  },
+  {
+   "text": "If JavaScript fetched this data, it updates the UI without a reload.",
+   "start": 214.03738520000002,
+   "end": 218.29219300000003
+  },
+  {
+   "text": "So why did any of that take time?",
+   "start": 218.40200000000004,
+   "end": 220.11882690000004
+  },
+  {
+   "text": "The unit is the round trip.",
+   "start": 220.11882690000004,
+   "end": 221.78950000000003
+  },
+  {
+   "text": "One request out, one response back.",
+   "start": 221.78950010000003,
+   "end": 224.13325010000003
+  },
+  {
+   "text": "About a hundred milliseconds per trip, if each way is fifty.",
+   "start": 224.13325020000002,
+   "end": 227.71498110000005
+  },
+  {
+   "text": "DNS, thirty, if uncached.",
+   "start": 227.71498110000005,
+   "end": 230.32315420000003
+  },
+  {
+   "text": "TCP handshake, about a hundred.",
+   "start": 230.32315420000003,
+   "end": 232.55873120000004
+  },
+  {
+   "text": "TLS, another hundred.",
+   "start": 232.55873120000004,
+   "end": 234.38565430000003
+  },
+  {
+   "text": "Request and response, another hundred.",
+   "start": 234.38565440000002,
+   "end": 236.89767370000004
+  },
+  {
+   "text": "Server processing, fifty.",
+   "start": 236.89767370000004,
+   "end": 238.73661600000003
+  },
+  {
+   "text": "Nearly four hundred milliseconds, before anything is drawn.",
+   "start": 238.73661610000002,
+   "end": 242.35440460000004
+  },
+  {
+   "text": "Illustrative numbers.",
+   "start": 242.35440470000003,
+   "end": 243.70055850000003
+  },
+  {
+   "text": "Real lesson.",
+   "start": 243.70055860000002,
+   "end": 244.65007780000002
+  },
+  {
+   "text": "Where does page load time go?",
+   "start": 244.75400000000005,
+   "end": 246.38669230000005
+  },
+  {
+   "text": "DNS fifteen percent.",
+   "start": 246.38669230000005,
+   "end": 248.10544230000005
+  },
+  {
+   "text": "Connection and TLS twenty five.",
+   "start": 248.10544240000004,
+   "end": 250.54534630000003
+  },
+  {
+   "text": "Network transfer twenty.",
+   "start": 250.54534630000003,
+   "end": 252.37226940000005
+  },
+  {
+   "text": "Server processing twenty.",
+   "start": 252.37226950000004,
+   "end": 254.00688490000005
+  },
+  {
+   "text": "Database ten.",
+   "start": 254.00688490000005,
+   "end": 255.12467340000003
+  },
+  {
+   "text": "Browser rendering ten.",
+   "start": 255.12467340000003,
+   "end": 256.63909650000005
+  },
+  {
+   "text": "Case one.",
+   "start": 256.63909650000005,
+   "end": 257.4924619
+  },
+  {
+   "text": "The database is slow.",
+   "start": 257.49246200000005,
+   "end": 259.06698120000004
+  },
+  {
+   "text": "Everything else is healthy, but the query takes five seconds.",
+   "start": 259.06698120000004,
+   "end": 262.66073130000007
+  },
+  {
+   "text": "Missing index, heavy join, too much data.",
+   "start": 262.66073140000003,
+   "end": 265.65351990000005
+  },
+  {
+   "text": "Fix the query, add an index, cache, paginate.",
+   "start": 265.65351990000005,
+   "end": 269.34342380000004
+  },
+  {
+   "text": "A fast network cannot save a slow query.",
+   "start": 269.42600000000004,
+   "end": 271.75580770000005
+  },
+  {
+   "text": "Case two.",
+   "start": 271.75580770000005,
+   "end": 272.5731154
+  },
+  {
+   "text": "The user is far from the server.",
+   "start": 272.57311550000003,
+   "end": 274.4000386
+  },
+  {
+   "text": "Nepal, and a server in the United States.",
+   "start": 274.4000386,
+   "end": 277.020231
+  },
+  {
+   "text": "Every round trip crosses an ocean.",
+   "start": 277.020231,
+   "end": 279.18369260000003
+  },
+  {
+   "text": "That is latency.",
+   "start": 279.18369260000003,
+   "end": 280.31350030000004
+  },
+  {
+   "text": "That is why CDNs exist.",
+   "start": 280.3135004,
+   "end": 282.2005196
+  },
+  {
+   "text": "A copy sits near the user.",
+   "start": 282.20051970000003,
+   "end": 284.00340430000006
+  },
+  {
+   "text": "The request travels kilometres instead of continents.",
+   "start": 284.00340430000006,
+   "end": 287.32071210000004
+  },
+  {
+   "text": "Browser, DNS, TCP, TLS, request, server, database, response, render.",
+   "start": 287.32071210000004,
+   "end": 294.54427000000004
+  },
+  {
+   "text": "Nine stages.",
+   "start": 294.54427010000006,
+   "end": 295.6500393
+  },
+  {
+   "text": "One page.",
+   "start": 295.6500394,
+   "end": 296.63561630000004
+  },
+  {
+   "text": "Every stage has a question worth asking.",
+   "start": 296.73800000000006,
+   "end": 298.88751930000006
+  },
+  {
+   "text": "Why is it here?",
+   "start": 298.88751930000006,
+   "end": 299.861077
+  },
+  {
+   "text": "What breaks if it disappears?",
+   "start": 299.861077,
+   "end": 301.579827
+  },
+  {
+   "text": "Question one.",
+   "start": 301.57982710000005,
+   "end": 302.54136550000004
+  },
+  {
+   "text": "Who finds the IP for a domain name?",
+   "start": 302.54136550000004,
+   "end": 304.65675010000007
+  },
+  {
+   "text": "DNS, translating names into addresses.",
+   "start": 304.65675020000003,
+   "end": 307.8779041
+  },
+  {
+   "text": "Question two.",
+   "start": 307.87790420000005,
+   "end": 308.87550030000006
+  },
+  {
+   "text": "Why does the backend talk to the database?",
+   "start": 308.8755004,
+   "end": 311.17117350000007
+  },
+  {
+   "text": "To read, write, update, or delete data, safely.",
+   "start": 311.17117360000003,
+   "end": 315.34184680000004
+  },
+  {
+   "text": "Question three.",
+   "start": 315.34184680000004,
+   "end": 316.45963530000006
+  },
+  {
+   "text": "Why is a distant server slow?",
+   "start": 316.45963530000006,
+   "end": 318.13030840000005
+  },
+  {
+   "text": "Latency.",
+   "start": 318.13030840000005,
+   "end": 318.9836738
+  },
+  {
+   "text": "The time light needs to cross the distance.",
+   "start": 318.9836738,
+   "end": 321.43559690000006
+  },
+  {
+   "text": "One URL, nine stages, a few hundred milliseconds.",
+   "start": 321.53000000000003,
+   "end": 325.23000010000004
+  },
+  {
+   "text": "Next time a page loads, you will know what is behind it.",
+   "start": 325.23000010000004,
+   "end": 328.3790386
+  }
+ ]
+}

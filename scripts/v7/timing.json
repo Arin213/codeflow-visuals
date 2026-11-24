@@ -1,0 +1,672 @@
+[
+ {
+  "text": "You type an address, press enter, and the page appears.",
+  "s": 0.0,
+  "e": 3.38
+ },
+ {
+  "text": "But between the keypress and the pixels, a whole journey happens.",
+  "s": 3.38,
+  "e": 7.32
+ },
+ {
+  "text": "Four protocols, several computers, a few hundred milliseconds.",
+  "s": 7.32,
+  "e": 11.2
+ },
+ {
+  "text": "Let's follow one request all the way.",
+  "s": 11.2,
+  "e": 13.44
+ },
+ {
+  "text": "The URL is https, colon slash slash, www dot example dot com, slash products.",
+  "s": 13.44,
+  "e": 21.04
+ },
+ {
+  "text": "Three parts matter.",
+  "s": 21.04,
+  "e": 22.28
+ },
+ {
+  "text": "The protocol, https.",
+  "s": 22.28,
+  "e": 24.5
+ },
+ {
+  "text": "The domain, www dot example dot com. The path, slash products.",
+  "s": 24.5,
+  "e": 29.8
+ },
+ {
+  "text": "The protocol says how to speak.",
+  "s": 29.8,
+  "e": 31.64
+ },
+ {
+  "text": "The domain says who to ask.",
+  "s": 31.64,
+  "e": 33.48
+ },
+ {
+  "text": "The path says what you want.",
+  "s": 33.48,
+  "e": 34.94
+ },
+ {
+  "text": "Your browser knows the site and the resource, but not where that server lives.",
+  "s": 34.94,
+  "e": 39.14
+ },
+ {
+  "text": "Computers find each other by IP address, not by name.",
+  "s": 39.14,
+  "e": 42.62
+ },
+ {
+  "text": "So the browser asks DNS, the internet's phone book.",
+  "s": 42.62,
+  "e": 45.96
+ },
+ {
+  "text": "You give a name.",
+  "s": 45.96,
+  "e": 46.88
+ },
+ {
+  "text": "It returns a number.",
+  "s": 46.88,
+  "e": 48.2
+ },
+ {
+  "text": "Example dot com might resolve to ninety three dot one eight four dot two one six dot thirty four.",
+  "s": 48.2,
+  "e": 54.14
+ },
+ {
+  "text": "Browser, operating system, and resolver all cache the answer.",
+  "s": 54.14,
+  "e": 58.12
+ },
+ {
+  "text": "So the first visit pays the lookup, later visits skip it.",
+  "s": 58.12,
+  "e": 61.44
+ },
+ {
+  "text": "Cached answers expire on a timer, called time to live.",
+  "s": 61.44,
+  "e": 64.86
+ },
+ {
+  "text": "Now the browser has an address, but a connection still has to be built.",
+  "s": 64.86,
+  "e": 68.72
+ },
+ {
+  "text": "First, TCP.",
+  "s": 68.72,
+  "e": 70.34
+ },
+ {
+  "text": "Bytes arrive in order, with no gaps.",
+  "s": 70.34,
+  "e": 72.8
+ },
+ {
+  "text": "It starts with a three way handshake.",
+  "s": 72.8,
+  "e": 74.82
+ },
+ {
+  "text": "Client sends SYN.",
+  "s": 74.82,
+  "e": 76.66
+ },
+ {
+  "text": "I want to connect.",
+  "s": 76.66,
+  "e": 77.76
+ },
+ {
+  "text": "Server answers SYN ACK.",
+  "s": 77.76,
+  "e": 80.32
+ },
+ {
+  "text": "I heard you, here is mine.",
+  "s": 80.32,
+  "e": 81.72
+ },
+ {
+  "text": "Client replies ACK.",
+  "s": 81.72,
+  "e": 83.46
+ },
+ {
+  "text": "Connected.",
+  "s": 83.46,
+  "e": 84.3
+ },
+ {
+  "text": "Three messages, one round trip, before any data moves.",
+  "s": 84.3,
+  "e": 88.2
+ },
+ {
+  "text": "The payoff is reliability.",
+  "s": 88.2,
+  "e": 90.3
+ },
+ {
+  "text": "Lost packets get resent.",
+  "s": 90.3,
+  "e": 91.94
+ },
+ {
+  "text": "Then TLS, because the address is https.",
+  "s": 91.94,
+  "e": 95.72
+ },
+ {
+  "text": "It encrypts the conversation, and proves the server's identity.",
+  "s": 95.72,
+  "e": 99.28
+ },
+ {
+  "text": "Your password never crosses the network in plain text.",
+  "s": 99.28,
+  "e": 102.64
+ },
+ {
+  "text": "That costs another round trip, or two.",
+  "s": 102.64,
+  "e": 104.94
+ },
+ {
+  "text": "Connection ready.",
+  "s": 104.94,
+  "e": 106.02
+ },
+ {
+  "text": "Now the request.",
+  "s": 106.02,
+  "e": 107.2
+ },
+ {
+  "text": "A plain HTTP request is just text.",
+  "s": 107.2,
+  "e": 110.24
+ },
+ {
+  "text": "GET slash products, HTTP slash one point one.",
+  "s": 110.24,
+  "e": 114.12
+ },
+ {
+  "text": "Host, www dot example dot com. Accept, application slash json.",
+  "s": 114.12,
+  "e": 119.9
+ },
+ {
+  "text": "GET means give me data.",
+  "s": 119.9,
+  "e": 121.16
+ },
+ {
+  "text": "POST creates.",
+  "s": 121.16,
+  "e": 122.32
+ },
+ {
+  "text": "PUT replaces.",
+  "s": 122.32,
+  "e": 123.48
+ },
+ {
+  "text": "DELETE removes.",
+  "s": 123.48,
+  "e": 124.78
+ },
+ {
+  "text": "Send me the product list from this host, as JSON.",
+  "s": 124.78,
+  "e": 127.98
+ },
+ {
+  "text": "And the request travels to that IP address.",
+  "s": 127.98,
+  "e": 130.6
+ },
+ {
+  "text": "The server receives it, and routes it.",
+  "s": 130.6,
+  "e": 132.8
+ },
+ {
+  "text": "A framework like Express matches the path, and a handler runs.",
+  "s": 132.8,
+  "e": 136.72
+ },
+ {
+  "text": "The handler asks for the products.",
+  "s": 136.72,
+  "e": 138.64
+ },
+ {
+  "text": "But they do not live in memory.",
+  "s": 138.64,
+  "e": 140.28
+ },
+ {
+  "text": "They live in a database.",
+  "s": 140.28,
+  "e": 141.78
+ },
+ {
+  "text": "So the backend sends a query.",
+  "s": 141.78,
+  "e": 143.54
+ },
+ {
+  "text": "Select star from products.",
+  "s": 143.54,
+  "e": 145.3
+ },
+ {
+  "text": "Give me every row.",
+  "s": 145.3,
+  "e": 146.46
+ },
+ {
+  "text": "The database scans the table, and builds a result.",
+  "s": 146.46,
+  "e": 149.76
+ },
+ {
+  "text": "Laptop, mouse, keyboard, each with a price.",
+  "s": 149.76,
+  "e": 153.28
+ },
+ {
+  "text": "Those rows come back, and the server turns them into JSON.",
+  "s": 153.28,
+  "e": 157.1
+ },
+ {
+  "text": "Notice this.",
+  "s": 157.1,
+  "e": 158.06
+ },
+ {
+  "text": "The browser never talks to the database.",
+  "s": 158.06,
+  "e": 160.36
+ },
+ {
+  "text": "That hop is where security lives.",
+  "s": 160.36,
+  "e": 162.42
+ },
+ {
+  "text": "Authentication, permissions, validation.",
+  "s": 162.42,
+  "e": 165.2
+ },
+ {
+  "text": "If browsers could query databases, any user could read any table.",
+  "s": 165.2,
+  "e": 169.82
+ },
+ {
+  "text": "Now the response goes back.",
+  "s": 169.82,
+  "e": 171.5
+ },
+ {
+  "text": "HTTP slash one point one, two hundred OK.",
+  "s": 171.5,
+  "e": 175.0
+ },
+ {
+  "text": "Two hundred is success.",
+  "s": 175.0,
+  "e": 176.52
+ },
+ {
+  "text": "Two hundred and one, created.",
+  "s": 176.52,
+  "e": 178.48
+ },
+ {
+  "text": "Four hundred, bad request.",
+  "s": 178.48,
+  "e": 180.38
+ },
+ {
+  "text": "Four hundred and one, not authenticated.",
+  "s": 180.38,
+  "e": 182.94
+ },
+ {
+  "text": "Four hundred and three, not allowed.",
+  "s": 182.94,
+  "e": 185.08
+ },
+ {
+  "text": "Four hundred and four, not found.",
+  "s": 185.08,
+  "e": 187.22
+ },
+ {
+  "text": "Five hundred, the server broke.",
+  "s": 187.22,
+  "e": 189.18
+ },
+ {
+  "text": "Headers describe the response.",
+  "s": 189.18,
+  "e": 190.96
+ },
+ {
+  "text": "Content type, application slash json.",
+  "s": 190.96,
+  "e": 193.86
+ },
+ {
+  "text": "The body carries the payload.",
+  "s": 193.86,
+  "e": 195.5
+ },
+ {
+  "text": "Back in the browser, the hard part starts.",
+  "s": 195.5,
+  "e": 198.02
+ },
+ {
+  "text": "HTML is parsed into a tree, the DOM. CSS becomes the CSSOM.",
+  "s": 198.02,
+  "e": 203.7
+ },
+ {
+  "text": "Together they form the render tree, only what will be drawn.",
+  "s": 203.7,
+  "e": 207.34
+ },
+ {
+  "text": "Layout decides where every box goes.",
+  "s": 207.34,
+  "e": 209.88
+ },
+ {
+  "text": "Paint fills in the pixels.",
+  "s": 209.88,
+  "e": 211.54
+ },
+ {
+  "text": "The compositor puts the layers on screen.",
+  "s": 211.54,
+  "e": 213.92
+ },
+ {
+  "text": "If JavaScript fetched this data, it updates the UI without a reload.",
+  "s": 213.92,
+  "e": 218.18
+ },
+ {
+  "text": "So why did any of that take time?",
+  "s": 218.18,
+  "e": 220.02
+ },
+ {
+  "text": "The unit is the round trip.",
+  "s": 220.02,
+  "e": 221.68
+ },
+ {
+  "text": "One request out, one response back.",
+  "s": 221.68,
+  "e": 224.04
+ },
+ {
+  "text": "About a hundred milliseconds per trip, if each way is fifty.",
+  "s": 224.04,
+  "e": 227.6
+ },
+ {
+  "text": "DNS, thirty, if uncached.",
+  "s": 227.6,
+  "e": 230.22
+ },
+ {
+  "text": "TCP handshake, about a hundred.",
+  "s": 230.22,
+  "e": 232.44
+ },
+ {
+  "text": "TLS, another hundred.",
+  "s": 232.44,
+  "e": 234.28
+ },
+ {
+  "text": "Request and response, another hundred.",
+  "s": 234.28,
+  "e": 236.78
+ },
+ {
+  "text": "Server processing, fifty.",
+  "s": 236.78,
+  "e": 238.62
+ },
+ {
+  "text": "Nearly four hundred milliseconds, before anything is drawn.",
+  "s": 238.62,
+  "e": 242.22
+ },
+ {
+  "text": "Illustrative numbers.",
+  "s": 242.22,
+  "e": 243.56
+ },
+ {
+  "text": "Real lesson.",
+  "s": 243.56,
+  "e": 244.54
+ },
+ {
+  "text": "Where does page load time go?",
+  "s": 244.54,
+  "e": 246.28
+ },
+ {
+  "text": "DNS fifteen percent.",
+  "s": 246.28,
+  "e": 248.0
+ },
+ {
+  "text": "Connection and TLS twenty five.",
+  "s": 248.0,
+  "e": 250.44
+ },
+ {
+  "text": "Network transfer twenty.",
+  "s": 250.44,
+  "e": 252.26
+ },
+ {
+  "text": "Server processing twenty.",
+  "s": 252.26,
+  "e": 253.9
+ },
+ {
+  "text": "Database ten.",
+  "s": 253.9,
+  "e": 255.02
+ },
+ {
+  "text": "Browser rendering ten.",
+  "s": 255.02,
+  "e": 256.5
+ },
+ {
+  "text": "Case one.",
+  "s": 256.5,
+  "e": 257.38
+ },
+ {
+  "text": "The database is slow.",
+  "s": 257.38,
+  "e": 258.96
+ },
+ {
+  "text": "Everything else is healthy, but the query takes five seconds.",
+  "s": 258.96,
+  "e": 262.54
+ },
+ {
+  "text": "Missing index, heavy join, too much data.",
+  "s": 262.54,
+  "e": 265.54
+ },
+ {
+  "text": "Fix the query, add an index, cache, paginate.",
+  "s": 265.54,
+  "e": 269.22
+ },
+ {
+  "text": "A fast network cannot save a slow query.",
+  "s": 269.22,
+  "e": 271.64
+ },
+ {
+  "text": "Case two.",
+  "s": 271.64,
+  "e": 272.46
+ },
+ {
+  "text": "The user is far from the server.",
+  "s": 272.46,
+  "e": 274.3
+ },
+ {
+  "text": "Nepal, and a server in the United States.",
+  "s": 274.3,
+  "e": 276.9
+ },
+ {
+  "text": "Every round trip crosses an ocean.",
+  "s": 276.9,
+  "e": 279.06
+ },
+ {
+  "text": "That is latency.",
+  "s": 279.06,
+  "e": 280.2
+ },
+ {
+  "text": "That is why CDNs exist.",
+  "s": 280.2,
+  "e": 282.08
+ },
+ {
+  "text": "A copy sits near the user.",
+  "s": 282.08,
+  "e": 283.88
+ },
+ {
+  "text": "The request travels kilometres instead of continents.",
+  "s": 283.88,
+  "e": 287.2
+ },
+ {
+  "text": "Browser, DNS, TCP, TLS, request, server, database, response, render.",
+  "s": 287.2,
+  "e": 294.42
+ },
+ {
+  "text": "Nine stages.",
+  "s": 294.42,
+  "e": 295.54
+ },
+ {
+  "text": "One page.",
+  "s": 295.54,
+  "e": 296.52
+ },
+ {
+  "text": "Every stage has a question worth asking.",
+  "s": 296.52,
+  "e": 298.8
+ },
+ {
+  "text": "Why is it here?",
+  "s": 298.8,
+  "e": 299.76
+ },
+ {
+  "text": "What breaks if it disappears?",
+  "s": 299.76,
+  "e": 301.48
+ },
+ {
+  "text": "Question one.",
+  "s": 301.48,
+  "e": 302.44
+ },
+ {
+  "text": "Who finds the IP for a domain name?",
+  "s": 302.44,
+  "e": 304.52
+ },
+ {
+  "text": "DNS, translating names into addresses.",
+  "s": 304.52,
+  "e": 307.76
+ },
+ {
+  "text": "Question two.",
+  "s": 307.76,
+  "e": 308.76
+ },
+ {
+  "text": "Why does the backend talk to the database?",
+  "s": 308.76,
+  "e": 311.06
+ },
+ {
+  "text": "To read, write, update, or delete data, safely.",
+  "s": 311.06,
+  "e": 315.2
+ },
+ {
+  "text": "Question three.",
+  "s": 315.2,
+  "e": 316.34
+ },
+ {
+  "text": "Why is a distant server slow?",
+  "s": 316.34,
+  "e": 318.02
+ },
+ {
+  "text": "Latency.",
+  "s": 318.02,
+  "e": 318.86
+ },
+ {
+  "text": "The time light needs to cross the distance.",
+  "s": 318.86,
+  "e": 321.3
+ },
+ {
+  "text": "One URL, nine stages, a few hundred milliseconds.",
+  "s": 321.3,
+  "e": 325.12
+ },
+ {
+  "text": "Next time a page loads, you will know what is behind it.",
+  "s": 325.12,
+  "e": 328.26
+ }
+]

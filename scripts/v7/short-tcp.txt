@@ -1,0 +1,10 @@
+Before your page loads, your browser has to open a connection.
+Not one byte of the site moves until three messages are exchanged.
+SYN. I want to connect.
+SYN ACK. I heard you. Here is mine.
+ACK. Connected.
+Two of those crossed the network before any real data.
+Then TLS, because the address is https.
+It encrypts everything, and proves the server is who it claims.
+Your password never crosses the network in plain text.
+All of that, before the request even leaves.
