@@ -134,9 +134,20 @@ def ig_publish(name, tok, test_only=False):
     print("container", cid)
 
     for i in range(60):
-        st = requests.get(
-            f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=30
-        ).json()
+        # graph.facebook.com drops connections now and then; retry before failing
+        for attempt in range(4):
+            try:
+                st = requests.get(
+                    f"{GRAPH}/{cid}",
+                    params={"fields": "status_code,status", "access_token": tok},
+                    timeout=20,
+                ).json()
+                break
+            except requests.exceptions.RequestException as e:
+                print(f"  {i * 5:>3}s retry {attempt + 1} ({type(e).__name__})")
+                time.sleep(6)
+        else:
+            sys.exit("gave up polling the container")
         code = st.get("status_code")
         print(f"  {i * 5:>3}s {code}")
         if code == "FINISHED":
