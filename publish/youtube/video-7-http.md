@@ -158,10 +158,14 @@ timings). All 1080×1920, captions burned in.
 
 ## Scheduling notes
 
-- Slot: **pending the user's decision** — nothing blocks it now that
-  the thumbnail exists. 19:00 NPT is the long-form default (V5 and V6
-  both sit there); 20:00 is the validated *shorts* slot, which is not
-  evidence for long-form.
+- **Published via YouTube Data API (Nov 30).** Video ID **`ksxESx1gDZ4`**
+  (`https://youtu.be/ksxESx1gDZ4`), uploaded private with
+  `publishAt 2026-11-30T13:15:00Z` = **19:00 NPT, Mon Nov 30**. Custom
+  thumbnail set, added to playlist `PLB04dUwlHGBc` (JavaScript Visualized),
+  `categoryId 27` (Education), `defaultLanguage`/`defaultAudioLanguage` `en`,
+  `selfDeclaredMadeForKids false`, 20 tags.
+- **Still manual (no API endpoint):** pinning the two comments and the
+  end screen (V6 `4wUxK93XlNg` + Subscribe + playlist, last 20s).
 - Upload: `out/video7.mp4` (329.28s, 25.9 MB) + the thumbnail above.
 - On publish: add to playlist "JavaScript Visualized"; end screens
   V6 → V7 and V7 → V6 + playlist; wire landing card #7 in
