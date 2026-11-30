@@ -264,7 +264,7 @@ export const Captions: React.FC<{ f: number; lines: { text: string; s: number; e
   const groups: string[][] = [];
   for (const seg of segs) {
     const w = seg.replace(/[.?!]+$/, "").split(" ");
-    for (let i = 0; i < w.length; i += 5) groups.push(w.slice(i, i + 5));
+    for (let i = 0; i < w.length; i += 4) groups.push(w.slice(i, i + 4));
   }
   const totalChars = line.text.length;
   const span = line.e - line.s;

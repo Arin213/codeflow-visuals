@@ -1,0 +1,10 @@
+Three lines of JavaScript that look identical. Three completely different results.
+Call a function before you write it. It works.
+Functions get hoisted to the top of their scope.
+Do the same with var and you get undefined, not your value.
+Only the name moves up. The value stays behind.
+Now try let. Same line. It throws.
+That error has a name. The temporal dead zone.
+The variable exists. You just cannot touch it yet.
+Three keywords. Three rules. One order worth remembering.
+That is the whole interview question.

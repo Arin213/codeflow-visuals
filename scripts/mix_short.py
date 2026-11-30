@@ -8,7 +8,7 @@ import os, sys, wave
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V7 = os.path.join(BASE, "scripts", "v7")
 SR = 48000
-BED_RATIO = 0.30
+BED_RATIO = 0.20
 GAIN_DB = 5.5
 KNEE = 0.68
 

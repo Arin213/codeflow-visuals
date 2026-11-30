@@ -47,6 +47,7 @@ import {
   DUR_TCP as V7S_TCP,
   DUR_LATENCY as V7S_LATENCY,
 } from "./videos/video-7-shorts/Film";
+import { DUR_HOIST, ShortHoist } from "./videos/shorts/hoist/Film";
 import {
   ChannelBanner,
   ThumbFunctionExec,
@@ -290,6 +291,17 @@ export const RemotionRoot: React.FC = () => {
           id="V7ShortLatency"
           component={V7ShortLatency}
           durationInFrames={V7S_LATENCY}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      {/* Short 4 — hoisting, built to the short-form-video skill */}
+      <Folder name="Shorts-Concept">
+        <Composition
+          id="ShortHoist"
+          component={ShortHoist}
+          durationInFrames={DUR_HOIST}
           fps={30}
           width={1080}
           height={1920}
