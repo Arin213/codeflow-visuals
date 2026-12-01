@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotion samples — CodeFlow Visuals</title>
+<meta name="description" content="Remotion work samples: word-synced code explainers, kinetic captions, and vertical cutdowns rendered from one composition.">
+<style>
+  :root{
+    --bg:#171A21; --panel:#1E222B; --panel2:#242936; --line:#2B3040;
+    --ink:#DBEAFE; --muted:#9AA3B2; --accent:#2563EB; --accent2:#60A5FA;
+    --max:960px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{padding:56px 0 8px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent2);font-weight:600;margin:0 0 14px
+  }
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+  .lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0}
+  .meta{margin:20px 0 0;font-size:14px;color:var(--muted)}
+  .meta span{margin-right:18px;white-space:nowrap}
+
+  section{padding:40px 0;border-top:1px solid var(--line);margin-top:40px}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 22px;font-weight:600}
+
+  .film{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
+  .film .frame{position:relative;width:100%;aspect-ratio:16/9;background:#0d1017}
+  .film.vert .frame{aspect-ratio:9/16;max-width:420px;margin:0 auto;background:#0d1017}
+  .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .film .body{padding:18px 20px 20px;border-top:1px solid var(--line)}
+  .film h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .film p{margin:0;color:var(--muted);font-size:15px}
+  .film .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .date{font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:.06em;display:block;margin-bottom:6px}
+
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px}
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain strong{color:var(--ink);font-weight:600}
+
+  .cta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:8px}
+  .cta h2{color:var(--ink);font-size:20px;letter-spacing:-.01em;text-transform:none;margin:0 0 10px}
+  .cta p{margin:0 0 18px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 18px;border-radius:9px;font-weight:600;font-size:15px}
+  .btn:hover{background:#1d4fd8;text-decoration:none}
+  footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted);text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">CodeFlow Visuals · Remotion samples</p>
+    <h1>Explainers built in Remotion,<br>timed from the audio waveform.</h1>
+    <p class="lede">Three samples below, all written as React and TypeScript and rendered with Remotion. The captions, the code panel and the scene changes read one timing file measured from the narration, so nothing drifts when a line is re-recorded.</p>
+    <p class="meta"><span>React · TypeScript · Remotion</span><span>Player + Lambda</span><span>1080p and 4K</span><span>Vertical cutdowns</span></p>
+  </header>
+
+  <section>
+    <h2>Selected work</h2>
+
+    <div class="film">
+      <div class="frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ksxESx1gDZ4?rel=0" title="How an HTTP request travels" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>How an HTTP request travels — 5:29</h3>
+        <p>A full technical explainer: DNS, the TCP handshake, TLS, the request, the server, and the pixels. 18 chapters, a code panel that highlights the line being spoken, and a motion path that carries one packet through every stage.</p>
+        <div class="tags"><span class="tag">Long-form</span><span class="tag">18 chapters</span><span class="tag">Motion path</span></div>
+      </div>
+    </div>
+
+    <div class="film">
+      <div class="frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/wragegmG_GM?rel=0" title="Callback Hell explained in 100 seconds" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>Callback Hell, explained in 100 seconds — 1:40</h3>
+        <p>Pyramid-shaped code built one indentation at a time until the shape itself makes the argument. Held 59.5% average view duration, twice the channel baseline, because the reveal is structural rather than narrated.</p>
+        <div class="tags"><span class="tag">100 seconds</span><span class="tag">59.5% retention</span><span class="tag">Syntax-driven</span></div>
+      </div>
+    </div>
+
+    <div class="film vert">
+      <div class="frame">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/a2ZpNSzRPag?rel=0" title="Caption timing short" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="body">
+        <h3>Vertical cutdown — 0:37</h3>
+        <p>Cut from the same composition as the long-form film, not re-edited: a different canvas and a frame offset. Loops back to its first frame, which is why it holds 185% average view duration on Shorts.</p>
+        <div class="tags"><span class="tag">9:16</span><span class="tag">Loop cut</span><span class="tag">Same source</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shipping this week</h2>
+    <div class="grid">
+      <div class="card"><span class="date">DEC 2</span><h3>DNS in 33 seconds</h3><p>Names into addresses, in one vertical.</p></div>
+      <div class="card"><span class="date">DEC 3</span><h3>TCP handshake</h3><p>Three messages before anything loads.</p></div>
+      <div class="card"><span class="date">DEC 4</span><h3>Latency vs bandwidth</h3><p>Why a fast connection still feels slow.</p></div>
+      <div class="card"><span class="date">DEC 5</span><h3>Hoisting in 30 seconds</h3><p>Two variables, one temporal dead zone.</p></div>
+      <div class="card"><span class="date">DEC 6</span><h3>Why sort() lies</h3><p><code>[10, 9, 1]</code> comes back <code>[1, 10, 9]</code>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's underneath</h2>
+    <ul class="plain">
+      <li><strong>Timing measured, not animated.</strong> Sentence boundaries come from silence analysis of the narration waveform, then every scene, caption and code highlight reads those boundaries. Re-record a line and the film re-times itself. The tool is open source: <a href="https://github.com/Arin213/measure-timing">measure-timing</a>.</li>
+      <li><strong>Audio handled properly.</strong> Voice and music are pre-mixed to a single track, soft-knee limited and normalised before render, because Remotion's <code>&lt;Audio&gt;</code> attenuates by 0.707 and per-tag volume cannot fix a quiet master.</li>
+      <li><strong>Safe areas checked on a real phone.</strong> Vertical work keeps captions out of the platform chrome band and verifies against screenshots of the actual apps.</li>
+      <li><strong>Delivery that fits the pipeline.</strong> Typed props, JSON in and video out, render scripts for 1080p and 4K, toggleable modules for re-cuts. Same approach as <a href="https://github.com/Arin213/energy-footprint">energy-footprint</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Fixed price per film</h2>
+      <p>A 60–90 second explainer from a supplied script, storyboard to final render, from $1,500. Longer films and 4K delivery quoted per scope. Remote, working across time zones.</p>
+      <a class="btn" href="mailto:codeflowvisuals.team@gmail.com?subject=Remotion%20project">codeflowvisuals.team@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="https://www.youtube.com/@codeflowvisuals">YouTube</a> · <a href="https://github.com/Arin213">GitHub</a> · <a href="https://github.com/Arin213/measure-timing">measure-timing</a> · <a href="https://github.com/Arin213/energy-footprint">energy-footprint</a></p>
+    <p>Rendered with Remotion. Samples are self-directed work, not client commissions.</p>
+  </footer>
+
+</div>
+</body>
+</html>
