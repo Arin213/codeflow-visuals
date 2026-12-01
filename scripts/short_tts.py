@@ -23,9 +23,10 @@ GAP = 0.16          # breath between lines (s)
 LEAD = 0.55         # silence before the first word (title card lands)
 TAIL = 0.85         # silence after the last word (outro card)
 
-NAMES = {"dns": "DNS", "tcp": "TCP", "latency": "LATENCY", "hoist": "HOIST"}
+NAMES = {"dns": "DNS", "tcp": "TCP", "latency": "LATENCY", "hoist": "HOIST", "sort": "SORT"}
 # shorts that live in their own module write their own timing file
-TS_PER_NAME = {"hoist": os.path.join(BASE, "src", "videos", "shorts", "hoist", "timing.ts")}
+TS_PER_NAME = {"hoist": os.path.join(BASE, "src", "videos", "shorts", "hoist", "timing.ts"),
+               "sort": os.path.join(BASE, "src", "videos", "shorts", "sort", "timing.ts")}
 
 
 async def synth_line(text, mp3_path):

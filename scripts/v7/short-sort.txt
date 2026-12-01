@@ -1,0 +1,8 @@
+Sort this array. Ten, nine, one.
+You get one, ten, nine.
+That is not a bug. Sort turns everything into text first.
+The string ten starts with one, so it lands before two.
+Every number becomes a word. Then it compares letters.
+Pass a comparator and numbers come back.
+A minus B. That is the whole fix.
+One missing argument. The most confusing method in JavaScript.
