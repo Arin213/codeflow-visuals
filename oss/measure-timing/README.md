@@ -94,3 +94,16 @@ pip install numpy
 ```
 
 MIT licensed. Use it, ship it, no attribution needed.
+
+## Where this came from
+
+This is the measurement step lifted out of a Remotion pipeline that renders
+word-synced code explainers: a code panel that highlights the line being spoken,
+kinetic captions, and a 16:9 master with 9:16 cutdowns rendered from the same
+composition.
+
+- Demo film: https://youtu.be/u4Hz7O8tafo
+- Walkthrough: https://youtu.be/4CYIlY8JNWQ
+- The full template, if you want it: https://dodo.pe/k4d6oqur6i
+
+The measuring idea itself is ten lines of numpy and a list of tuples. Take it.
