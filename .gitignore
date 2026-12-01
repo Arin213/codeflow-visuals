@@ -34,3 +34,5 @@ scripts/v7/*.mp3
 scripts/v7/sh/**/*.wav
 scripts/v7/sh/**/*.mp3
 
+__pycache__/
+*.pyc
