@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Done-with-you install — Remotion explainer pipeline</title>
+<meta name="description" content="I install a working Remotion explainer pipeline in your repo, render your first video with you, and hand over the documentation. $500 fixed.">
+<style>
+  :root{
+    --bg:#171A21; --panel:#1E222B; --panel2:#242936; --line:#2B3040;
+    --ink:#DBEAFE; --muted:#9AA3B2; --accent:#2563EB; --accent2:#60A5FA;
+    --max:880px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+    font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{padding:56px 0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 18px;letter-spacing:-.02em}
+  .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0 0 26px}
+  .price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 8px}
+  .price strong{font-size:38px;letter-spacing:-.02em}
+  .price span{color:var(--muted);font-size:15px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 22px;border-radius:9px;font-weight:600;font-size:16px;margin-top:10px}
+  .btn:hover{background:#1d4fd8;text-decoration:none}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 20px;font-weight:600}
+  ul{padding-left:20px;margin:0}
+  li{margin-bottom:12px;color:var(--muted)}
+  li strong{color:var(--ink);font-weight:600}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:22px}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+    background:var(--panel2);border:1px solid var(--line);color:var(--accent2);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700
+  }
+  .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 10px;font-size:16px}
+  .card p,.card ul{margin:0;color:var(--muted);font-size:15px}
+  .card ul{padding-left:18px}
+  .card li{margin-bottom:7px}
+  .no{border-color:#4a3030}
+  .no h3{color:#F97066}
+  footer{padding:34px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">CodeFlow Visuals · Remotion</p>
+    <h1>Your first Remotion explainer, rendered in your repo, before I leave.</h1>
+    <p class="lede">A template sitting in a zip file is not a pipeline. I install it in your project, wire it to your script and your voice, render one real video end to end, and hand you documentation you can hand to someone else.</p>
+    <p class="price"><strong>$500</strong><span>fixed price · one video · about four hours of my time</span></p>
+    <a class="btn" href="mailto:codeflowvisuals.team@gmail.com?subject=Remotion%20install%20-%20%24500&body=What%20are%20you%20building%2C%20and%20what%20does%20the%20video%20need%20to%20do%3F%0A%0ARepo%3A%20">Start the install →</a>
+  </header>
+
+  <section>
+    <h2>What happens</h2>
+    <ol class="steps">
+      <li><strong>You send the repo and one script.</strong> A branch, a zip, or access to a scratch branch. No credentials, no production keys, nothing I keep.</li>
+      <li><strong>I install the pipeline.</strong> Composition, timing system, code panel, captions, audio chain, render scripts. Typed props so the video is driven by data, not by hand-edited frames.</li>
+      <li><strong>One call, if you want it.</strong> Screen-shared, sixty minutes, your questions. Async by default — a written walkthrough if you would rather not sit on a call.</li>
+      <li><strong>You get a rendered video.</strong> Not a demo: your script, your narration, your brand, one finished file at your target resolution, plus the vertical cut.</li>
+      <li><strong>Fourteen days of email.</strong> You change a line of narration, it throws, you ask. That is the window where a handover usually breaks.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What you end up with</h2>
+    <div class="two">
+      <div class="card">
+        <h3>In the repo</h3>
+        <ul>
+          <li>Remotion composition with typed props</li>
+          <li>Timing measured from the narration waveform, not hand-placed</li>
+          <li>Code panel with word-level highlighting</li>
+          <li>Kinetic captions in a safe band for vertical</li>
+          <li>Pre-mixed audio chain that lands at platform loudness</li>
+          <li>Render scripts for 1080p and 4K</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>In your hands</h3>
+        <ul>
+          <li>One finished video, your content</li>
+          <li>The vertical cut of the same composition</li>
+          <li>A README someone else can follow</li>
+          <li>A walkthrough recording or a call</li>
+          <li>Fourteen days of email support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who this is for</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Good fit</h3>
+        <ul>
+          <li>A dev-tool or SaaS team that needs demo and explainer video every month</li>
+          <li>A course creator shipping lessons on a schedule</li>
+          <li>Anyone already paying an editor per video and tired of it</li>
+          <li>Comfortable with a React codebase — or has someone who is</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>Not a fit</h3>
+        <ul>
+          <li>You want no-code</li>
+          <li>You need After Effects or 3D character work</li>
+          <li>You want a one-off video with no repo and no reuse</li>
+        </ul>
+        <p style="margin-top:12px">If you are in the second column, I will say so on the first email rather than take the money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Two questions people ask</h2>
+    <p><strong>Why not just buy the template?</strong> You can — it is $79 and it is the same code. The difference is that configuring it against someone else's repo, script and voice is the part that takes a day, and a day is what you are buying. If you are comfortable in Remotion, buy the template and skip me.</p>
+    <p style="margin-top:14px"><strong>What if it does not work?</strong> If I cannot render your video in the session, you pay nothing and you keep every line I wrote. That has not happened, and it is still the terms.</p>
+  </section>
+
+  <section>
+    <h2>Work</h2>
+    <p style="color:var(--muted);margin:0 0 16px">Three samples, all built in Remotion: a 5-minute technical explainer, a 100-second one, and a vertical cut from the same composition.</p>
+    <a class="btn" href="https://arin213.github.io/codeflow-visuals/samples/">See the samples →</a>
+  </section>
+
+  <footer>
+    <p>Written and rendered by <a href="https://www.youtube.com/@codeflowvisuals">CodeFlow Visuals</a>. Fixed price per engagement, no retainer required. <a href="mailto:codeflowvisuals.team@gmail.com">codeflowvisuals.team@gmail.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
