@@ -82,6 +82,18 @@ SHORTS = {
             "https://youtu.be/0Za1Ap48G9o"
         ),
     },
+    "sort": {
+        "file": "short-sort.mp4",
+        "ig": (
+            "This sorts wrong. And it is not a bug - sort() compares text, not numbers.\n\n"
+            "#javascript #webdev #arrays #coding #learnjavascript"
+        ),
+        "fb": (
+            "Ten, nine, one goes in. One, ten, nine comes out. sort() turns every number "
+            "into text first.\n\n"
+            "https://youtu.be/K-EDL7WiDsQ"
+        ),
+    },
 }
 
 

@@ -117,8 +117,8 @@ def upload(at, item):
     vid = up.json()["id"]
     print(f"VIDEO {vid} | {item['publish_at']} | {item['title']}")
 
-    tp = os.path.join(ROOT, item["thumb"])
-    if os.path.exists(tp):
+    tp = os.path.join(ROOT, item["thumb"]) if item.get("thumb") else ""
+    if tp and os.path.exists(tp):
         t = requests.post(
             "https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
             params={"videoId": vid},
