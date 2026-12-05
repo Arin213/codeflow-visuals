@@ -94,6 +94,18 @@ SHORTS = {
             "https://youtu.be/K-EDL7WiDsQ"
         ),
     },
+    "eq": {
+        "file": "short-eq.mp4",
+        "ig": (
+            "An empty array equals not-an-empty-array. Both sides become 0.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "JavaScript says an empty array is equal to not-an-empty-array. "
+            "Double equals converts both sides to 0.\n\n"
+            "https://youtu.be/A8_10WdEc0o"
+        ),
+    },
 }
 
 

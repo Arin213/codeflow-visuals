@@ -49,6 +49,7 @@ import {
 } from "./videos/video-7-shorts/Film";
 import { DUR_HOIST, ShortHoist } from "./videos/shorts/hoist/Film";
 import { DUR_SORT, ShortSort } from "./videos/shorts/sort/Film";
+import { DUR_EQ, ShortEq } from "./videos/shorts/eq/Film";
 import {
   ChannelBanner,
   ThumbFunctionExec,
@@ -311,6 +312,14 @@ export const RemotionRoot: React.FC = () => {
           id="ShortSort"
           component={ShortSort}
           durationInFrames={DUR_SORT}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="ShortEq"
+          component={ShortEq}
+          durationInFrames={DUR_EQ}
           fps={30}
           width={1080}
           height={1920}

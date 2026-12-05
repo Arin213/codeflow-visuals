@@ -1,0 +1,7 @@
+An empty array. Double equals. Not an empty array.
+JavaScript says true.
+The right side flips first. An array is truthy, so not truthy is false.
+Now both sides convert. An empty array becomes an empty string.
+An empty string becomes zero. Zero equals zero.
+Double equals converts first. Triple equals never does.
+One missing character. A completely different answer.
