@@ -107,6 +107,18 @@ SHORTS = {
             "https://youtu.be/A8_10WdEc0o"
         ),
     },
+    "remove": {
+        "file": "short-remove.mp4",
+        "ig": (
+            "Delete the middle item. Count what is left. Three.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "delete arr[1] empties the slot, it does not remove it. The length "
+            "is still 3 and every loop skips the hole.\n\n"
+            "https://youtu.be/14aEZwfq5vc"
+        ),
+    },
 }
 
 

@@ -14,7 +14,7 @@ SHORT = {
     "desc": (
         "delete arr[1] removes the value, not the slot. The array still has "
         "three places, the middle one is just empty.\n\n"
-        "What that means in practice: arr.length is still 3. arr.map(x => x) "
+        "What that means in practice: arr.length is still 3. A map over the array "
         "skips the hole, so you get 2 items. arr.filter(Boolean) drops it too. "
         "Every loop agrees the slot is empty, and every length check says the "
         "array is not shorter.\n\n"
