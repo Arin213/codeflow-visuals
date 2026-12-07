@@ -1,4 +1,4 @@
 [
-  { "date": "2026-12-08", "args": ["ig", "remove"] },
-  { "date": "2026-12-08", "args": ["fb", "remove"] }
+  { "at": "2026-12-08T07:45", "args": ["ig", "remove"] },
+  { "at": "2026-12-08T07:50", "args": ["fb", "remove"] }
 ]
