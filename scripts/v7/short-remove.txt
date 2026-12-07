@@ -1,0 +1,7 @@
+Delete the middle item. Now count what is left.
+Three. Not two.
+Delete removed nothing. It left a hole.
+The array still has three slots. The middle one is empty.
+Map skips it. Filter keeps it. Length never changes.
+Splice removes. Delete only empties.
+One word. Two completely different jobs.
