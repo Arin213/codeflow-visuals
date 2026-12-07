@@ -1,0 +1,44 @@
+name: meta publish
+
+# Runs on GitHub's servers, so it works with the PC off.
+# Slot: 02:00 UTC = 07:45 Asia/Kathmandu (NPT is UTC+05:45).
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "meta_post.py arguments, e.g. ig eq;fb eq"
+        required: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide what to post today
+        id: pick
+        env:
+          MANUAL: ${{ github.event.inputs.args }}
+        run: python scripts/meta_today.py
+
+      - name: Publish
+        if: steps.pick.outputs.args != ''
+        env:
+          META_TOKEN: ${{ secrets.META_LONG_TOKEN }}
+        run: |
+          IFS=';' read -ra JOBS <<< "${{ steps.pick.outputs.args }}"
+          for job in "${JOBS[@]}"; do
+            echo "running meta_post.py $job"
+            python scripts/meta_post.py $job
+          done
+
+      - name: Nothing due
+        if: steps.pick.outputs.args == ''
+        run: echo "no Meta post scheduled for today"

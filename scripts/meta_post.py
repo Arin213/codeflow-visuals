@@ -123,6 +123,8 @@ SHORTS = {
 
 
 def load():
+    if os.environ.get("META_TOKEN"):
+        return {"long_token": os.environ["META_TOKEN"]}
     with open(TOKEN_FILE, encoding="utf-8") as f:
         return json.load(f)
 
