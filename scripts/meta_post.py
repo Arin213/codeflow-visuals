@@ -8,6 +8,7 @@ Token file: C:\\Users\\lim\\.meta-mcp\\token.json (never committed)
 
 Usage:
   python scripts\\meta_post.py status          # ids + token reach
+  python scripts\\meta_post.py stats           # IG reach per reel + FB page 28d
   python scripts\\meta_post.py ig dns          # publish now
   python scripts\\meta_post.py ig dns --test   # build the container, do NOT publish
   python scripts\\meta_post.py fb dns
@@ -238,6 +239,53 @@ def status(tok):
         print(f"  {k:<8} {h.status_code}  {u}")
 
 
+def get(path, **params):
+    params["access_token"] = params.pop("token")
+    r = requests.get(f"{GRAPH}/{path}", params=params, timeout=60)
+    try:
+        return r.json()
+    except ValueError:
+        return {"raw": r.text[:300]}
+
+
+def stats(tok):
+    """Instagram per-reel reach plus Facebook page totals for the last 28 days."""
+    acct = get(IG_ID, token=tok, fields="username,followers_count,media_count")
+    print(
+        f"IG @{acct.get('username')}  followers {acct.get('followers_count')}"
+        f"  posts {acct.get('media_count')}"
+    )
+    media = get(
+        f"{IG_ID}/media",
+        token=tok,
+        fields="id,caption,timestamp",
+        limit=5,
+    )
+    for m in media.get("data", []):
+        ins = get(
+            f"{m['id']}/insights",
+            token=tok,
+            metric="reach,saved,shares,total_interactions",
+        )
+        vals = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])}
+        cap = (m.get("caption") or "").replace("\n", " ")[:44]
+        print(
+            f"  {m['timestamp'][:16]}  reach {vals.get('reach', 0):>4}"
+            f"  int {vals.get('total_interactions', 0):>2}  {cap}"
+        )
+    ptok = page_token(tok)
+    page = get(PAGE_ID, token=ptok, fields="name")
+    ins = get(
+        f"{PAGE_ID}/insights",
+        token=ptok,
+        metric="page_media_view,page_post_engagements",
+        period="days_28",
+    )
+    for d in ins.get("data", []):
+        val = d["values"][-1]["value"] if d.get("values") else None
+        print(f"FB {page.get('name')}  {d['name']} 28d: {val}")
+
+
 def main():
     args = sys.argv[1:]
     if not args:
@@ -247,6 +295,8 @@ def main():
     cmd = args[0]
     if cmd == "status":
         return status(tok)
+    if cmd == "stats":
+        return stats(tok)
     if cmd not in ("ig", "fb") or len(args) < 2:
         sys.exit(__doc__)
     names = list(SHORTS) if args[1] == "all" else [args[1]]
