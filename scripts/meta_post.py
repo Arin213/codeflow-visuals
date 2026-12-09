@@ -132,6 +132,19 @@ SHORTS = {
             "https://youtu.be/TZGD4QUnvQ4"
         ),
     },
+    "coerce": {
+        "file": "short-coerce.mp4",
+        "ig": (
+            "Same two values. Two operators. Two answers that disagree.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "1 + '1' is the string '11'. 1 - '1' is the number 0. Plus is the "
+            "only operator that prefers text; every other one converts both "
+            "sides to numbers first.\n\n"
+            "https://youtu.be/OyMWO8K-X7M"
+        ),
+    },
 }
 
 

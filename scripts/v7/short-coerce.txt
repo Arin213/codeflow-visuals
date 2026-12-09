@@ -1,0 +1,8 @@
+Two values. Two operators. Two answers that disagree.
+One plus quote one gives eleven.
+One minus quote one gives zero.
+The values never changed. The operator chose the type.
+Plus prefers strings. If either side is text, it joins them.
+Minus has no text version. It converts both sides to numbers.
+Most operators are maths. Plus is maths, or glue, depending on the input.
+One operator, two jobs. The types decide which one runs.
