@@ -1,0 +1,8 @@
+One point zero zero five. Two decimal places.
+The answer is one point zero zero.
+That looks broken. It is not.
+The number you wrote is not the number the computer keeps.
+It keeps one point zero zero four nine nine nine nine nine nine.
+Binary cannot hold most decimal fractions exactly.
+The nearest value is slightly smaller. So the rounding goes down.
+For money, store cents as whole numbers. Never floats.

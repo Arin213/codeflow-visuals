@@ -119,6 +119,19 @@ SHORTS = {
             "https://youtu.be/14aEZwfq5vc"
         ),
     },
+    "tofixed": {
+        "file": "short-tofixed.mp4",
+        "ig": (
+            "One point zero zero five. Two decimals. The answer is one point zero zero.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "1.005 rounded to two decimals is 1.00, and the method is not the "
+            "problem. The stored double is 1.00499999999999989, so it rounds "
+            "down. Store money as whole cents.\n\n"
+            "https://youtu.be/TZGD4QUnvQ4"
+        ),
+    },
 }
 
 
