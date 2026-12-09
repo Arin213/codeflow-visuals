@@ -129,7 +129,7 @@ SHORTS = {
             "1.005 rounded to two decimals is 1.00, and the method is not the "
             "problem. The stored double is 1.00499999999999989, so it rounds "
             "down. Store money as whole cents.\n\n"
-            "https://youtu.be/TZGD4QUnvQ4"
+            "https://youtu.be/EPS7ssbCars"
         ),
     },
     "coerce": {

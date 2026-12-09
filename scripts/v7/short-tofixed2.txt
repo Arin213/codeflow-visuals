@@ -1,0 +1,8 @@
+Two decimals. That is it.
+This is what comes back.
+You expected the next number up.
+The method did nothing wrong.
+The value it received was never exact.
+Most decimals cannot be stored in binary. Only the closest one can.
+That closest value sits just below. So it rounds down.
+For money, keep whole cents. Never floats.

@@ -18,7 +18,7 @@ CUTS = {
     "dns": [2, 5, 7],
     "tcp": [2, 6, 8],
     "latency": [1, 3, 7, 9],
-    "hoist": [2, 3, 5, 7, 8], "sort": [2, 5], "tofixed": [2, 6], "coerce": [2, 5], "eq": [1, 3], "remove": [2, 5],
+    "hoist": [2, 3, 5, 7, 8], "sort": [2, 5], "tofixed": [2, 6], "tofixed2": [2, 5], "coerce": [2, 5], "eq": [1, 3], "remove": [2, 5],
 }
 
 CH = {
@@ -32,6 +32,9 @@ SUB = {"Dm": 73.42, "Bb": 58.27, "F": 87.31, "C": 65.41}
 BPM = 120
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
+
+# shorts that want the harder recipe: 128bpm, claps, a bar-length hook melody
+PUNCH = {"tofixed2"}
 
 
 def env(n, atk, rel):
@@ -52,6 +55,12 @@ def add(buf, i0, seg, level):
 
 
 def main(name):
+    global BPM, BEAT, BAR
+    if name in PUNCH:
+        BPM = 128
+        BEAT = 60.0 / BPM
+        BAR = BEAT * 4
+    punch = name in PUNCH
     d = os.path.join(V7, "sh", name)
     timing = json.load(open(os.path.join(d, "timing.json")))
     lines = timing["lines"]
@@ -100,6 +109,17 @@ def main(name):
         seg = np.random.default_rng(1000 + b).standard_normal(n_h) * np.exp(-t * 70)
         add(bed, b * BEAT + BEAT / 2, seg, 0.10)
 
+    # ---- clap on 2 and 4 (punch mode only)
+    if punch:
+        for b in range(nb):
+            if b % 4 in (1, 3):
+                n_c = int(0.18 * SR)
+                t = np.arange(n_c) / SR
+                nz = np.random.default_rng(400 + b).standard_normal(n_c)
+                seg = nz * np.exp(-t * 28)
+                seg += 0.5 * np.sin(2 * np.pi * 180 * t) * np.exp(-t * 40)
+                add(bed, b * BEAT, seg, 0.22)
+
     # ---- 16th arp plucks
     tick = BEAT / 4
     nt = int(N / SR / tick)
@@ -110,6 +130,18 @@ def main(name):
         t = np.arange(n_p) / SR
         seg = (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 20)
         add(bed, i * tick, seg, 0.055 if i % 2 else 0.075)
+
+    # ---- hook melody: four notes per bar, an octave above the chord
+    if punch:
+        for bar_i in range(int(N / SR / BAR) + 1):
+            tones = CH[SEQ[bar_i % 4]]
+            for step, idx in enumerate((0, 2, 3, 2)):
+                f = tones[idx] * 2
+                n_m = int(0.34 * SR)
+                t = np.arange(n_m) / SR
+                seg = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t))
+                seg *= np.exp(-t * 9)
+                add(bed, bar_i * BAR + step * BEAT, seg, 0.10)
 
     # ---- title impact
     n_i = int(1.4 * SR)
