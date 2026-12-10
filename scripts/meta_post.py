@@ -120,9 +120,9 @@ SHORTS = {
         ),
     },
     "tofixed": {
-        "file": "short-tofixed.mp4",
+        "file": "short-tofixed2.mp4",
         "ig": (
-            "One point zero zero five. Two decimals. The answer is one point zero zero.\n\n"
+            "Two decimals. That is it. The answer comes back as 1.00.\n\n"
             "#javascript #webdev #coding #learnjavascript #programming"
         ),
         "fb": (
@@ -143,6 +143,20 @@ SHORTS = {
             "only operator that prefers text; every other one converts both "
             "sides to numbers first.\n\n"
             "https://youtu.be/OyMWO8K-X7M"
+        ),
+    },
+    "nan": {
+        "file": "short-nan.mp4",
+        "ig": (
+            "The only value in JavaScript that is not equal to itself.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "NaN === NaN is false. Any operation that cannot produce a number "
+            "leaves a NaN behind: 0 / 0, a failed parse, a missing property. "
+            "Two failures are not the same value, so the comparison never "
+            "holds. typeof NaN even answers number.\n\n"
+            "https://youtu.be/IZ5n0udmlrY"
         ),
     },
 }

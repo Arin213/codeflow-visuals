@@ -51,6 +51,7 @@ import { DUR_HOIST, ShortHoist } from "./videos/shorts/hoist/Film";
 import { DUR_SORT, ShortSort } from "./videos/shorts/sort/Film";
 import { DUR_TOFIXED, ShortToFixed } from "./videos/shorts/tofixed/Film";
 import { DUR_COERCE, ShortCoerce } from "./videos/shorts/coerce/Film";
+import { DUR_NAN, ShortNan } from "./videos/shorts/nan/Film";
 import { DUR_TOFIXED2, ShortToFixed2 } from "./videos/shorts/tofixed2/Film";
 import { DUR_EQ, ShortEq } from "./videos/shorts/eq/Film";
 import { DUR_REMOVE, ShortRemove } from "./videos/shorts/remove/Film";
@@ -332,6 +333,14 @@ export const RemotionRoot: React.FC = () => {
           id="ShortCoerce"
           component={ShortCoerce}
           durationInFrames={DUR_COERCE}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="ShortNan"
+          component={ShortNan}
+          durationInFrames={DUR_NAN}
           fps={30}
           width={1080}
           height={1920}

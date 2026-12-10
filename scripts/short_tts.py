@@ -23,7 +23,7 @@ GAP = 0.16          # breath between lines (s)
 LEAD = 0.55         # silence before the first word (title card lands)
 TAIL = 0.85         # silence after the last word (outro card)
 
-NAMES = {"dns": "DNS", "tcp": "TCP", "latency": "LATENCY", "hoist": "HOIST", "sort": "SORT", "eq": "EQ", "remove": "REMOVE", "tofixed": "TOFIXED", "coerce": "COERCE", "tofixed2": "TOFIXED2"}
+NAMES = {"dns": "DNS", "tcp": "TCP", "latency": "LATENCY", "hoist": "HOIST", "sort": "SORT", "eq": "EQ", "remove": "REMOVE", "tofixed": "TOFIXED", "coerce": "COERCE", "tofixed2": "TOFIXED2", "nan": "NAN"}
 # shorts that live in their own module write their own timing file
 TS_PER_NAME = {"hoist": os.path.join(BASE, "src", "videos", "shorts", "hoist", "timing.ts"),
                "sort": os.path.join(BASE, "src", "videos", "shorts", "sort", "timing.ts"),
@@ -31,7 +31,8 @@ TS_PER_NAME = {"hoist": os.path.join(BASE, "src", "videos", "shorts", "hoist", "
                "remove": os.path.join(BASE, "src", "videos", "shorts", "remove", "timing.ts"),
                "tofixed": os.path.join(BASE, "src", "videos", "shorts", "tofixed", "timing.ts"),
                "tofixed2": os.path.join(BASE, "src", "videos", "shorts", "tofixed2", "timing.ts"),
-               "coerce": os.path.join(BASE, "src", "videos", "shorts", "coerce", "timing.ts")}
+               "coerce": os.path.join(BASE, "src", "videos", "shorts", "coerce", "timing.ts"),
+               "nan": os.path.join(BASE, "src", "videos", "shorts", "nan", "timing.ts")}
 
 
 async def synth_line(text, mp3_path):

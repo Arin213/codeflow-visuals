@@ -1,0 +1,8 @@
+This number is not equal to itself.
+NaN compared to NaN returns false.
+It is what a broken calculation leaves behind.
+Zero divided by zero. A failed parse. Every one of them.
+Each NaN is a separate instance, so equality never holds.
+Triple equals is the wrong tool for finding it.
+Use Number dot is NaN. It answers true.
+One question, not a comparison.
