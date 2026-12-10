@@ -77,3 +77,23 @@ outer is done... but counter() still counts: 1, 2, 3. That memory is the closure
   your own after 10 posts
 - Pin Cut 1; it funnels to the YouTube long-form (put the channel link
   in bio, not in captions — TikTok downranks off-platform links)
+
+---
+
+# Shorts — Dec 2026 upload order
+
+Files in `out/`. Post at **20:00 NPT**, one per day. Account settings, set once:
+Duets **on**, Stitch **on**, Downloads **off**. No links in captions — channel
+link lives in the bio.
+
+| Date | File | Length | Caption |
+|---|---|---|---|
+| Thu Dec 3 | `short-dns.mp4` | 33.0s | You type a name. The browser needs a number. DNS is the translator 🔍 #javascript #webdev #dns #coding #learntocode |
+| Fri Dec 4 | `short-tcp.mp4` | 33.3s | Three messages before a single byte of the page moves. That is the handshake 🤝 #javascript #webdev #tcp #networking #coding |
+| Sat Dec 5 | `short-latency.mp4` | 40.8s | Your internet is fast. Your page is still slow. Latency is distance, not bandwidth 🛰️ #javascript #webdev #performance #coding |
+| Sun Dec 6 | `short-hoist.mp4` | 35.4s | Three lines. Three different answers. Only the name moves up 🪝 #javascript #hoisting #webdev #coding #learntocode |
+| Mon Dec 7 | `short-sort.mp4` | 27.2s | This sorts wrong. And it is not a bug 🚨 #javascript #webdev #coding #learntocode #programming |
+
+Why DNS first: it is the strongest of the five on YouTube (72 views in 90
+minutes). Start the account with the one that already proved it travels.
+

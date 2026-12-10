@@ -18,7 +18,7 @@ CUTS = {
     "dns": [2, 5, 7],
     "tcp": [2, 6, 8],
     "latency": [1, 3, 7, 9],
-    "hoist": [2, 3, 5, 7, 8], "sort": [2, 5], "tofixed": [2, 6], "tofixed2": [2, 5], "nan": [2], "coerce": [2, 5], "eq": [1, 3], "remove": [2, 5],
+    "hoist": [2, 3, 5, 7, 8], "sort": [2, 5], "tofixed": [2, 6], "tofixed2": [2, 5], "nan": [2], "coerce": [2, 5], "eq": [1, 3], "remove": [2, 5], "obj": [2, 5],
 }
 
 CH = {
@@ -34,7 +34,7 @@ BEAT = 60.0 / BPM
 BAR = BEAT * 4
 
 # shorts that want the harder recipe: 128bpm, claps, a bar-length hook melody
-PUNCH = {"tofixed2", "nan"}
+PUNCH = {"tofixed2", "nan", "obj"}
 
 
 def env(n, atk, rel):

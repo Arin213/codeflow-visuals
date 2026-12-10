@@ -159,6 +159,22 @@ SHORTS = {
             "https://youtu.be/IZ5n0udmlrY"
         ),
     },
+    "obj": {
+        "file": "short-obj.mp4",
+        "ig": (
+            "Two objects with identical contents. Not equal.\n\n"
+            "#javascript #webdev #coding #learnjavascript #programming"
+        ),
+        "fb": (
+            "{} === {} is false, and adding the same property to both does "
+            "not change it. Compare one object to itself and it becomes "
+            "true. Triple equals never looks inside: an object is a "
+            "reference, so every literal is a new address in memory. Same "
+            "contents, two addresses, never equal. Same address twice, "
+            "always equal.\n\n"
+            "https://youtu.be/nCYVQAjyrV0"
+        ),
+    },
 }
 
 
