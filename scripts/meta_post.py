@@ -175,6 +175,20 @@ SHORTS = {
             "https://youtu.be/-JOqn12j-08"
         ),
     },
+    "jsts": {
+        "file": "short-jsts.mp4",
+        "ig": (
+            "Same code. JavaScript runs the bug, TypeScript stops it.\n\n"
+            "#javascript #typescript #webdev #coding #learnjavascript"
+        ),
+        "fb": (
+            "add(1, \"2\") returns the text \"12\" in JavaScript and stops "
+            "in your editor in TypeScript. Types turn the editor into a "
+            "safety net; the cost is a compile step and types to maintain. "
+            "Start fast with JavaScript, scale with TypeScript.\n\n"
+            "https://youtu.be/GSVuDu5CtjI"
+        ),
+    },
 }
 
 

@@ -1,0 +1,26 @@
+JavaScript versus TypeScript. Same code, two outcomes.
+One runs the mistake. One catches it first.
+Section one. The code is identical.
+A small function. It adds two numbers and returns the total.
+In JavaScript, nothing checks the inputs.
+Pass a string instead of a number, and it joins text.
+The bug ships. Nobody sees an error.
+Section two. What TypeScript adds.
+You label the inputs. Numbers in, number out.
+Now the same wrong call stops in your editor.
+Not at runtime. Before the code ever runs.
+Section three. The editor becomes the safety net.
+Autocomplete knows what each value can be.
+Rename a variable, and every use updates.
+Break a shared shape, and errors point at the exact line.
+Section four. What it costs.
+A compile step between writing code and shipping it.
+Types that someone maintains as the code grows.
+And a learning curve for new developers on the team.
+Section five. Where each one wins.
+Small scripts and prototypes: JavaScript, zero setup.
+Large applications: TypeScript, mistakes found early.
+The verdict.
+Choose JavaScript when starting fast matters most.
+Choose TypeScript when other people read your code.
+Same language underneath. One of them checks first.

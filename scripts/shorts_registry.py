@@ -47,6 +47,7 @@ SHORTS = {
     "coerce":  {"const": "COERCE",  "timing_ts": "src/videos/shorts/coerce/timing.ts",  "cuts": [2, 5],          "punch": False},
     "tofixed2": {"const": "TOFIXED2", "timing_ts": "src/videos/shorts/tofixed2/timing.ts", "cuts": [2, 5],       "punch": True},
     "nan":     {"const": "NAN",     "timing_ts": "src/videos/shorts/nan/timing.ts",     "cuts": [2],             "punch": True},
+    "jsts":    {"const": "JSTS",    "timing_ts": "src/videos/shorts/jsts/timing.ts", "cuts": [2, 7, 15, 19, 22], "punch": True},
     "obj":     {"const": "OBJ",     "timing_ts": "src/videos/shorts/obj/timing.ts",     "cuts": [2, 5],          "punch": True},
 }
 
