@@ -23,6 +23,8 @@ Fields per short:
              src/videos/video-7-shorts/timing.ts.
   cuts       Narration line indices where the bed puts a riser + whoosh.
   punch      True = 128 BPM + clap on 2&4 + hook melody. False = 120 BPM bed.
+  voice      Optional. edge-tts voice name, or "gemini:<Name>" for Google
+             AI Studio TTS (needs GEMINI_API_KEY). Default: AndrewNeural.
 
 Importing this module from the pipeline scripts derives their old NAMES /
 TS_PER_NAME / CUTS / PUNCH dicts, so nothing else in the repo changes.
@@ -48,6 +50,7 @@ SHORTS = {
     "tofixed2": {"const": "TOFIXED2", "timing_ts": "src/videos/shorts/tofixed2/timing.ts", "cuts": [2, 5],       "punch": True},
     "nan":     {"const": "NAN",     "timing_ts": "src/videos/shorts/nan/timing.ts",     "cuts": [2],             "punch": True},
     "jsts":    {"const": "JSTS",    "timing_ts": "src/videos/shorts/jsts/timing.ts", "cuts": [2, 7, 15, 19, 22], "punch": True},
+    "sql":     {"const": "SQLDB",   "timing_ts": "src/videos/shorts/sql/timing.ts", "cuts": [2, 7, 10, 13, 16], "punch": False, "voice": "en-US-AvaNeural"},
     "obj":     {"const": "OBJ",     "timing_ts": "src/videos/shorts/obj/timing.ts",     "cuts": [2, 5],          "punch": True},
 }
 

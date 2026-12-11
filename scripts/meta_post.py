@@ -189,6 +189,20 @@ SHORTS = {
             "https://youtu.be/GSVuDu5CtjI"
         ),
     },
+    "sql": {
+        "file": "short-sql.mp4",
+        "ig": (
+            "Same app, two databases. One forces a shape, one adapts.\n\n"
+            "#sql #nosql #database #webdev #coding"
+        ),
+        "fb": (
+            "SQL keeps data in fixed tables and joins them in one query. "
+            "NoSQL stores flexible documents fetched in one trip. Pick "
+            "SQL when connections matter, NoSQL when the shape keeps "
+            "changing.\n\n"
+            "https://youtu.be/EkVPvp-aB_k"
+        ),
+    },
 }
 
 

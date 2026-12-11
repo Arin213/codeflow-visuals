@@ -54,6 +54,7 @@ import { DUR_COERCE, ShortCoerce } from "./videos/shorts/coerce/Film";
 import { DUR_NAN, ShortNan } from "./videos/shorts/nan/Film";
 import { DUR_OBJ, ShortObj } from "./videos/shorts/obj/Film";
 import { DUR_JSTS, ShortJsts } from "./videos/shorts/jsts/Film";
+import { DUR_SQL, ShortSql } from "./videos/shorts/sql/Film";
 import { DUR_TOFIXED2, ShortToFixed2 } from "./videos/shorts/tofixed2/Film";
 import { DUR_EQ, ShortEq } from "./videos/shorts/eq/Film";
 import { DUR_REMOVE, ShortRemove } from "./videos/shorts/remove/Film";
@@ -359,6 +360,14 @@ export const RemotionRoot: React.FC = () => {
           id="ShortJsts"
           component={ShortJsts}
           durationInFrames={DUR_JSTS}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="ShortSql"
+          component={ShortSql}
+          durationInFrames={DUR_SQL}
           fps={30}
           width={1080}
           height={1920}

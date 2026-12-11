@@ -1,5 +1,9 @@
-"""V7 shorts — narration via edge-tts (the SAME clean voice as the long-form
-film: en-US-AndrewNeural, +4%), with exact per-line timing.
+"""V7 shorts — narration per line with exact timing.
+
+Voice comes from the registry entry: a plain edge-tts voice name, or
+"gemini:<VoiceName>" for Google AI Studio (Gemini) TTS, which needs
+GEMINI_API_KEY in the env. Default (no voice field) is edge-tts
+ en-US-AndrewNeural at +4%, the long-form voice.
 
 Each LINE is synthesised separately, so boundaries are exact; lines are then
 concatenated with a short breath gap to scripts/v7/sh/{name}/narration.wav.
@@ -11,7 +15,7 @@ ONCE in scripts/shorts_registry.py — do not patch dicts here.
 Usage:  python scripts/short_tts.py dns tcp latency
         python scripts/make_short.py obj        (tts + bed + mix, one command)
 """
-import asyncio, json, os, subprocess, sys, time, wave
+import asyncio, base64, json, os, subprocess, sys, time, wave
 import numpy as np
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,13 +42,54 @@ NAMES = {n: shorts_registry.const_name(n) for n in shorts_registry.SHORTS}
 TS_PER_NAME = {n: shorts_registry.timing_path(n) for n in shorts_registry.per_short_names()}
 
 
-async def synth_line(text, mp3_path):
+async def synth_line(text, mp3_path, voice=None):
+    if voice and voice.startswith("gemini:"):
+        synth_gemini_line(text, voice.split(":", 1)[1], mp3_path)
+        return
     import edge_tts
-    c = edge_tts.Communicate(text, VOICE, rate=RATE)
+    c = edge_tts.Communicate(text, voice or VOICE, rate=RATE)
     with open(mp3_path, "wb") as f:
         async for chunk in c.stream():
             if chunk.get("type") == "audio":
                 f.write(chunk["data"])
+
+
+def synth_gemini_line(text, voice_name, wav24_path):
+    """Google AI Studio (Gemini) TTS: one line -> 24 kHz PCM wav on disk.
+
+    API key comes from the GEMINI_API_KEY env var. Returns nothing; the
+    caller converts with mp3_to_wav (ffmpeg reads the wav fine).
+    """
+    import requests
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    body = {
+        "contents": [{"parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+        },
+    }
+    r = requests.post(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+        json=body, timeout=90)
+    r.raise_for_status()
+    parts = r.json()["candidates"][0]["content"]["parts"]
+    raw = None
+    for part in parts:
+        if "inlineData" in part:
+            raw = base64.b64decode(part["inlineData"]["data"])
+            break
+    if not raw:
+        raise RuntimeError("Gemini TTS returned no audio")
+    wf = wave.open(wav24_path, "wb")
+    wf.setnchannels(1)
+    wf.setsampwidth(2)
+    wf.setframerate(24000)
+    wf.writeframes(raw)
+    wf.close()
 
 
 def mp3_to_wav(mp3_path, wav_path):
@@ -88,17 +133,28 @@ def main(names):
             mp3 = os.path.join(d, f"line{i:02d}.mp3")
             tmpw = os.path.join(d, f"line{i:02d}.tmp.wav")
             a = None
-            for attempt in range(4):
+            voice = shorts_registry.SHORTS[name].get("voice")
+            cached = os.path.join(d, f"line{i:02d}.wav")
+            if voice and voice.startswith("gemini:") and os.path.exists(cached):
+                wf = wave.open(cached, "rb")
+                a = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+                wf.close()
+                if len(a):
+                    print(f"  {name} {i:2d} cached {len(a) / SR:5.2f}s  {line[:46]}")
+            for attempt in range(8):
+                if a is not None:
+                    break
                 try:
-                    asyncio.run(synth_line(line, mp3))
+                    asyncio.run(synth_line(line, mp3, voice))
                     a = mp3_to_wav(mp3, tmpw)
                     break
                 except Exception as e:
                     print(f"  {name} line {i} attempt {attempt + 1} failed: {type(e).__name__}: {e}")
-                    time.sleep(2 + attempt * 2)
+                    time.sleep(30 if "429" in str(e) else 2 + attempt * 2)
             if a is None:
                 raise SystemExit(f"{name} line {i} failed")
-            os.remove(tmpw)
+            if os.path.exists(tmpw):
+                os.remove(tmpw)
             if len(a) == 0:
                 raise SystemExit(f"{name} line {i} produced empty audio")
             a = np.clip(a, -1, 1)

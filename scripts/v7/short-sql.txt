@@ -1,0 +1,20 @@
+SQL versus NoSQL. Same app, two databases.
+One forces a shape. One adapts to yours.
+Section one. How data is stored.
+SQL uses tables. Rows and columns, like a spreadsheet.
+Every row follows the same shape. No exceptions.
+NoSQL uses documents. Each one can look different.
+Section two. Asking a question.
+Orders with their customers? SQL joins tables in one query.
+NoSQL fetches one document. Everything arrives together.
+Section three. When data changes.
+New field everywhere? SQL plans a migration first.
+NoSQL just adds it to new documents.
+Section four. Where each one wins.
+Money, reports, connected data: SQL.
+Catalogs and chat, fast-changing data: NoSQL.
+The verdict.
+Pick SQL when connections matter most.
+Pick NoSQL when the shape keeps changing.
+SQL is strict. NoSQL is flexible.
+Same job underneath. Different rules for change.
