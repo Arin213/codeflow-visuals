@@ -4,7 +4,7 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Arrow, Card, Check, clamp01, op, T, Wrap } from "../../video-7-shorts/parts";
+import { Arrow, Card, Check, clamp01, Label, op, Row as SharedRow, T, Wrap } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
@@ -16,13 +16,6 @@ const panelOp = (f: number, from: number, to?: number) => {
   return a * (1 - b);
 };
 
-const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number }> = ({
-  y, children, color = MUTED, o = 1,
-}) => (
-  <T x={540} y={y} size={22} fill={color} mono anchor="middle" spacing={4} weight={700} opacity={o}>
-    {children}
-  </T>
-);
 
 /* one code row: expression on the left, arrow + result on the right */
 const Row: React.FC<{
@@ -33,17 +26,9 @@ const Row: React.FC<{
   color?: string;
   o?: number;
   h?: number;
-}> = ({ y, code, result, note, color = ICE, o = 1, h = 118 }) => (
-  <g opacity={o}>
-    <Card x={90} y={y} w={900} h={h} r={24} fill="rgba(13,32,44,0.9)" stroke={`${color}44`} />
-    <T x={132} y={y + (note ? h / 2 - 4 : h / 2 + 14)} size={34} fill={ICE} mono>{code}</T>
-    {result ? (
-      <T x={948} y={y + h / 2 + 12} size={30} fill={color} mono anchor="end" weight={700}>{result}</T>
-    ) : null}
-    {note ? (
-      <T x={132} y={y + h / 2 + 34} size={20} fill={MUTED} mono>{note}</T>
-    ) : null}
-  </g>
+}> = (p) => (
+  <SharedRow cardX={90} cardW={900} h={118} strokeFromColor codeX={132} codeSize={34} codeFill={ICE}
+    codeDy={14} noteCodeDy={-4} resultX={948} resultDy={12} resultSize={30} {...p} />
 );
 
 export const EqScenes: React.FC<P> = ({ f, L }) => {

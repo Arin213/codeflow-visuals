@@ -5,7 +5,7 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Arrow, Card, Check, clamp01, op, T } from "../../video-7-shorts/parts";
+import { Arrow, Card, Check, clamp01, Label, op, Row as SharedRow, T } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
@@ -16,13 +16,6 @@ const panelOp = (f: number, from: number, to?: number) => {
   return a * (1 - clamp01((f - to) / 10));
 };
 
-const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number }> = ({
-  y, children, color = MUTED, o = 1,
-}) => (
-  <T x={540} y={y} size={22} fill={color} mono anchor="middle" spacing={4} weight={700} opacity={o}>
-    {children}
-  </T>
-);
 
 /* one array slot */
 const Slot: React.FC<{ x: number; y: number; value: string; hole?: boolean; o?: number; scale?: number }> = ({
@@ -44,14 +37,9 @@ const Slot: React.FC<{ x: number; y: number; value: string; hole?: boolean; o?: 
   </g>
 );
 
-const Row: React.FC<{ y: number; code: string; result: string; color?: string; o?: number }> = ({
-  y, code, result, color = ICE, o = 1,
-}) => (
-  <g opacity={o}>
-    <Card x={90} y={y} w={900} h={118} r={22} fill="rgba(13,32,44,0.9)" stroke="rgba(220,231,240,0.16)" />
-    <T x={126} y={y + 72} size={32} fill={color} mono>{code}</T>
-    <T x={954} y={y + 70} size={26} fill={color} mono anchor="end" weight={700}>{result}</T>
-  </g>
+const Row: React.FC<{ y: number; code: string; result: string; color?: string; o?: number }> = (p) => (
+  <SharedRow cardX={90} cardW={900} h={118} r={22} codeX={126} codeDy={13}
+    codeSize={32} resultX={954} resultDy={11} resultSize={26} {...p} />
 );
 
 export const RemoveScenes: React.FC<P> = ({ f, L }) => {

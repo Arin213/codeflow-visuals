@@ -401,3 +401,92 @@ export const ShortShell: React.FC<{
     </Frame>
   </AbsoluteFill>
 );
+
+/* ---------------- scene primitives (Phase 3) ----------------
+ * One implementation of the Label / Row / Note trio that every per-short
+ * scenes.tsx used to copy locally, with each copy's geometry as optional
+ * props. The per-file copies differed in card x/w, radius, stroke, code /
+ * result x + y offsets and sizes, and in a few cases code fill, a note line,
+ * or a fixed (non h/2) baseline — all of those are props here with the
+ * commonest values as defaults:
+ *   Label  x 540, size 22, middle, spacing 4, weight 700
+ *   Row    card x70 w940 r24, h130, baselines at y+h/2+dy:
+ *          code 112/+14 size38, result 968/+14
+ * Files whose old copy used exactly those defaults import Label/Row/Note
+ * directly. Files with a variant keep a 2-3 line preset wrapper naming the
+ * old geometry once, e.g. `<RowShared cardX={90} codeSize={34} {...p} />`.
+ * `size` sets both code and result size (the old copies' behaviour);
+ * `codeSize`/`resultSize` override individually. `status` in old copies is
+ * just a smaller right-aligned result — pass it as result + resultSize.
+ */
+export const Label: React.FC<{
+  x?: number;
+  y: number;
+  children: React.ReactNode;
+  color?: string;
+  o?: number;
+  size?: number;
+  anchor?: "start" | "middle" | "end";
+  spacing?: number;
+  weight?: number;
+}> = ({
+  x = 540, y, children, color = MUTED, o = 1, size = 22, anchor = "middle", spacing = 4, weight = 700,
+}) => (
+  <T x={x} y={y} size={size} fill={color} mono anchor={anchor} spacing={spacing} weight={weight} opacity={o}>
+    {children}
+  </T>
+);
+
+export const Row: React.FC<{
+  y: number;
+  code: string;
+  result?: string;
+  note?: string;
+  color?: string;
+  o?: number;
+  h?: number;
+  size?: number;
+  codeSize?: number;
+  resultSize?: number;
+  r?: number;
+  cardX?: number;
+  cardW?: number;
+  fill?: string;
+  stroke?: string;
+  strokeFromColor?: boolean;
+  codeX?: number;
+  codeDy?: number;
+  noteCodeDy?: number;
+  codeFill?: string;
+  resultX?: number;
+  resultDy?: number;
+  noteX?: number;
+  noteDy?: number;
+  noteSize?: number;
+}> = ({
+  y, code, result, note, color = ICE, o = 1, h = 130, size, codeSize, resultSize,
+  r = 24, cardX = 70, cardW = 940, fill = "rgba(13,32,44,0.9)", stroke = "rgba(220,231,240,0.16)",
+  strokeFromColor = false, codeX = 112, codeDy = 14, noteCodeDy, codeFill,
+  resultX = 968, resultDy = 14, noteX = 132, noteDy = 34, noteSize = 20,
+}) => {
+  const cs = codeSize ?? size ?? 38;
+  const rs = resultSize ?? size ?? cs;
+  return (
+    <g opacity={o}>
+      <Card x={cardX} y={y} w={cardW} h={h} r={r} fill={fill} stroke={strokeFromColor ? `${color}44` : stroke} />
+      <T x={codeX} y={y + h / 2 + (note ? (noteCodeDy ?? codeDy) : codeDy)} size={cs} fill={codeFill ?? color} mono>{code}</T>
+      {result ? (
+        <T x={resultX} y={y + h / 2 + resultDy} size={rs} fill={color} mono anchor="end" weight={700}>{result}</T>
+      ) : null}
+      {note ? (
+        <T x={noteX} y={y + h / 2 + noteDy} size={noteSize} fill={MUTED} mono>{note}</T>
+      ) : null}
+    </g>
+  );
+};
+
+export const Note: React.FC<{ y: number; text: string; color?: string; o?: number; size?: number }> = ({
+  y, text, color = MUTED, o = 1, size = 30,
+}) => (
+  <T x={540} y={y} size={size} fill={color} anchor="middle" opacity={o}>{text}</T>
+);

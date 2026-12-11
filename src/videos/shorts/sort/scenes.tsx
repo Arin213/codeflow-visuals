@@ -4,7 +4,7 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Arrow, Card, Check, clamp01, op, T, Wrap } from "../../video-7-shorts/parts";
+import { Arrow, Card, Check, clamp01, Label as SharedLabel, op, Row as SharedRow, T, Wrap } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
@@ -17,24 +17,17 @@ const panelOp = (f: number, from: number, to?: number) => {
 };
 
 const Label: React.FC<{ x: number; y: number; children: React.ReactNode; color?: string; size?: number; anchor?: "start" | "middle" | "end"; o?: number }> = ({
-  x, y, children, color = MUTED, size = 22, anchor = "start", o = 1,
+  x, y, children, color, size, anchor, o,
 }) => (
-  <T x={x} y={y} size={size} fill={color} mono anchor={anchor} spacing={4} weight={700} opacity={o}>
+  <SharedLabel x={x} y={y} color={color} size={size} anchor={anchor ?? "start"} o={o}>
     {children}
-  </T>
+  </SharedLabel>
 );
 
 /* a code row: mono text with an optional right-aligned status */
-const Row: React.FC<{ y: number; code: string; status?: string; color?: string; o?: number; h?: number }> = ({
-  y, code, status, color = ICE, o = 1, h = 120,
-}) => (
-  <g opacity={o}>
-    <Card x={90} y={y} w={900} h={h} r={24} fill="rgba(13,32,44,0.9)" stroke="rgba(220,231,240,0.16)" />
-    <T x={132} y={y + h / 2 + 14} size={38} fill={color} mono>{code}</T>
-    {status ? (
-      <T x={948} y={y + h / 2 + 12} size={24} fill={color} mono anchor="end" weight={700}>{status}</T>
-    ) : null}
-  </g>
+const Row: React.FC<{ y: number; code: string; status?: string; color?: string; o?: number; h?: number }> = ({ status, ...p }) => (
+  <SharedRow cardX={90} cardW={900} h={120} codeX={132} codeDy={14}
+    codeSize={38} resultX={948} resultDy={12} resultSize={24} result={status} {...p} />
 );
 
 export const SortScenes: React.FC<P> = ({ f, L }) => {

@@ -5,7 +5,7 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Card, clamp01, op, T } from "../../video-7-shorts/parts";
+import { Card, clamp01, Label, op, Row, T } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
@@ -17,25 +17,7 @@ const panelOp = (f: number, from: number, to?: number) => {
   return a * (1 - b);
 };
 
-const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number; size?: number }> = ({
-  y, children, color = MUTED, o = 1, size = 22,
-}) => (
-  <T x={540} y={y} size={size} fill={color} mono anchor="middle" spacing={4} weight={700} opacity={o}>
-    {children}
-  </T>
-);
 
-const Row: React.FC<{ y: number; code: string; result?: string; color?: string; o?: number; h?: number; size?: number }> = ({
-  y, code, result, color = ICE, o = 1, h = 130, size = 38,
-}) => (
-  <g opacity={o}>
-    <Card x={70} y={y} w={940} h={h} r={24} fill="rgba(13,32,44,0.9)" stroke="rgba(220,231,240,0.16)" />
-    <T x={112} y={y + h / 2 + 14} size={size} fill={color} mono>{code}</T>
-    {result ? (
-      <T x={968} y={y + h / 2 + 14} size={size} fill={color} mono anchor="end" weight={700}>{result}</T>
-    ) : null}
-  </g>
-);
 
 export const CoerceScenes: React.FC<P> = ({ f, L }) => {
   const l = (i: number) => L[i].s;

@@ -5,7 +5,7 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Card, clamp01, op, T } from "../../video-7-shorts/parts";
+import { Card, clamp01, Label as SharedLabel, Note, op, Row as SharedRow, T } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
@@ -16,29 +16,14 @@ const panelOp = (f: number, from: number, to?: number) => {
   return a * (1 - clamp01((f - to) / 8));
 };
 
-const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number }> = ({
-  y, children, color = MUTED, o = 1,
-}) => (
-  <T x={540} y={y} size={26} fill={color} mono anchor="middle" spacing={4} weight={700} opacity={o}>
-    {children}
-  </T>
+const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number }> = (p) => (
+  <SharedLabel size={26} {...p} />
 );
 
-const Row: React.FC<{ y: number; h?: number; code: string; result: string; color?: string; o?: number }> = ({
-  y, h = 200, code, result, color = ICE, o = 1,
-}) => (
-  <g opacity={o}>
-    <Card x={70} y={y} w={940} h={h} r={28} fill="rgba(13,32,44,0.9)" stroke="rgba(220,231,240,0.16)" />
-    <T x={112} y={y + h / 2 + 18} size={48} fill={color} mono>{code}</T>
-    <T x={968} y={y + h / 2 + 20} size={56} fill={color} mono anchor="end" weight={700}>{result}</T>
-  </g>
+const Row: React.FC<{ y: number; h?: number; code: string; result: string; color?: string; o?: number }> = (p) => (
+  <SharedRow h={200} r={28} codeDy={18} codeSize={48} resultSize={56} resultDy={20} {...p} />
 );
 
-const Note: React.FC<{ y: number; text: string; color?: string; o?: number; size?: number }> = ({
-  y, text, color = MUTED, o = 1, size = 30,
-}) => (
-  <T x={540} y={y} size={size} fill={color} anchor="middle" opacity={o}>{text}</T>
-);
 
 export const ObjScenes: React.FC<P> = ({ f, L }) => {
   const l = (i: number) => L[i].s;
