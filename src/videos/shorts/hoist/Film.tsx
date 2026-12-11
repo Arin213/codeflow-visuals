@@ -4,53 +4,18 @@
  * 120 BPM bed, loop cut right after the payoff.
  * ================================================================== */
 import React from "react";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
-import { Captions, Frame, Hud, Outro, op, Rail, TitleBlock } from "../../video-7-shorts/parts";
+import { useCurrentFrame } from "remotion";
+import { ShortShell } from "../../video-7-shorts/parts";
 import { HoistScenes } from "./scenes";
-import { HOIST, type Line } from "./timing";
+import { HOIST } from "./timing";
 import { MINT } from "../../video-7-http/lesson";
 
 export const DUR_HOIST = HOIST[HOIST.length - 1].e + 12;
 
-const activeIdx = (f: number, L: Line[], marks: number[]) => {
-  let k = 0;
-  marks.forEach((m, i) => {
-    if (f >= L[m].s) k = i;
-  });
-  return k;
-};
-
-const Shell: React.FC<{
-  f: number;
-  L: Line[];
-  mix: string;
-  n: string;
-  topic: string;
-  eyebrow: string;
-  title: string;
-  color: string;
-  stages: string[];
-  marks: number[];
-  outroAt: number;
-  children: React.ReactNode;
-}> = ({ f, L, mix, n, topic, eyebrow, title, color, stages, marks, outroAt, children }) => (
-  <AbsoluteFill style={{ background: "#080E15" }}>
-    <Audio src={staticFile(mix)} />
-    <Frame>
-      <g transform={`translate(0 ${-26 * op(f, 52, 20)})`}>{children}</g>
-      <TitleBlock f={f} eyebrow={eyebrow} title={title} color={color} hold={24} />
-      <Hud n={n} topic={topic} f={f} color={color} />
-      <Captions f={f} lines={L} />
-      <Rail f={f} stages={stages} active={activeIdx(f, L, marks)} color={color} />
-      <Outro f={f} at={L[outroAt].s} title="JavaScript Visualized" color={color} />
-    </Frame>
-  </AbsoluteFill>
-);
-
 export const ShortHoist: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Shell
+    <ShortShell
       f={f}
       L={HOIST}
       mix="short-hoist-mix.wav"
@@ -64,6 +29,6 @@ export const ShortHoist: React.FC = () => {
       outroAt={9}
     >
       <HoistScenes f={f} L={HOIST} />
-    </Shell>
+    </ShortShell>
   );
 };

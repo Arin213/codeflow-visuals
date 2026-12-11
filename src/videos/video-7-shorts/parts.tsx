@@ -8,7 +8,7 @@
  *   y 1720  footer   (nine-stage rail, trimmed to the short's own stages)
  * ================================================================== */
 import React from "react";
-import { interpolate } from "remotion";
+import { AbsoluteFill, Audio, interpolate, staticFile } from "remotion";
 import { GOLD, ICE, MINT, MONO, MUTED, UI } from "../video-7-http/lesson";
 
 export const W = 1080;
@@ -345,3 +345,59 @@ export const Outro: React.FC<{ f: number; at: number; title: string; color?: str
     </g>
   );
 };
+
+/* ---------------- shared short shell (Phase 1) ----------------
+ * One shell for every per-short Film. Behaviour matches the nine
+ * copies it replaces, including their variants:
+ *  - eyebrow/title present  -> TitleBlock (hold 24), else none
+ *  - liftAt/liftDur         -> canvas step-up (default 52/20, tofixed2 40/18)
+ *  - outroAt (line index)   -> Outro at that line's start (hoist, sort)
+ *  - outroFrame             -> Outro at that frame (remove passes last.e + 14)
+ */
+export type ShortLine = { text: string; s: number; e: number };
+
+export const activeStage = (f: number, L: ShortLine[], marks: number[]) => {
+  let k = 0;
+  marks.forEach((m, i) => {
+    if (f >= L[m].s) k = i;
+  });
+  return k;
+};
+
+export const ShortShell: React.FC<{
+  f: number;
+  L: ShortLine[];
+  mix: string;
+  n: string;
+  topic: string;
+  eyebrow?: string;
+  title?: string;
+  color?: string;
+  stages: string[];
+  marks: number[];
+  outroFrame?: number;
+  outroAt?: number;
+  liftAt?: number;
+  liftDur?: number;
+  children: React.ReactNode;
+}> = ({
+  f, L, mix, n, topic, eyebrow, title, color = MINT,
+  stages, marks, outroFrame, outroAt, liftAt = 52, liftDur = 20, children,
+}) => (
+  <AbsoluteFill style={{ background: "#080E15" }}>
+    <Audio src={staticFile(mix)} />
+    <Frame>
+      <g transform={`translate(0 ${-26 * op(f, liftAt, liftDur)})`}>{children}</g>
+      {eyebrow && title ? <TitleBlock f={f} eyebrow={eyebrow} title={title} color={color} hold={24} /> : null}
+      <Hud n={n} topic={topic} f={f} color={color} />
+      <Captions f={f} lines={L} />
+      <Rail f={f} stages={stages} active={activeStage(f, L, marks)} color={color} />
+      <Outro
+        f={f}
+        at={outroAt !== undefined ? L[outroAt].s : outroFrame ?? L[L.length - 1].e}
+        title="JavaScript Visualized"
+        color={color}
+      />
+    </Frame>
+  </AbsoluteFill>
+);
