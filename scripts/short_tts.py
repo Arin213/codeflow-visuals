@@ -4,8 +4,12 @@ film: en-US-AndrewNeural, +4%), with exact per-line timing.
 Each LINE is synthesised separately, so boundaries are exact; lines are then
 concatenated with a short breath gap to scripts/v7/sh/{name}/narration.wav.
 
-Writes: scripts/v7/sh/{name}/timing.json  and  src/videos/video-7-shorts/timing.ts
+Writes: scripts/v7/sh/{name}/timing.json and the short's timing.ts.
+Per-short modules write src/videos/shorts/{name}/timing.ts; dns/tcp/latency
+still share src/videos/video-7-shorts/timing.ts. Which is which is declared
+ONCE in scripts/shorts_registry.py — do not patch dicts here.
 Usage:  python scripts/short_tts.py dns tcp latency
+        python scripts/make_short.py obj        (tts + bed + mix, one command)
 """
 import asyncio, json, os, subprocess, sys, time, wave
 import numpy as np
@@ -23,17 +27,15 @@ GAP = 0.16          # breath between lines (s)
 LEAD = 0.55         # silence before the first word (title card lands)
 TAIL = 0.85         # silence after the last word (outro card)
 
-NAMES = {"dns": "DNS", "tcp": "TCP", "latency": "LATENCY", "hoist": "HOIST", "sort": "SORT", "eq": "EQ", "remove": "REMOVE", "tofixed": "TOFIXED", "coerce": "COERCE", "tofixed2": "TOFIXED2", "nan": "NAN", "obj": "OBJ"}
-# shorts that live in their own module write their own timing file
-TS_PER_NAME = {"hoist": os.path.join(BASE, "src", "videos", "shorts", "hoist", "timing.ts"),
-               "sort": os.path.join(BASE, "src", "videos", "shorts", "sort", "timing.ts"),
-               "eq": os.path.join(BASE, "src", "videos", "shorts", "eq", "timing.ts"),
-               "remove": os.path.join(BASE, "src", "videos", "shorts", "remove", "timing.ts"),
-               "tofixed": os.path.join(BASE, "src", "videos", "shorts", "tofixed", "timing.ts"),
-               "tofixed2": os.path.join(BASE, "src", "videos", "shorts", "tofixed2", "timing.ts"),
-               "coerce": os.path.join(BASE, "src", "videos", "shorts", "coerce", "timing.ts"),
-               "nan": os.path.join(BASE, "src", "videos", "shorts", "nan", "timing.ts"),
-               "obj": os.path.join(BASE, "src", "videos", "shorts", "obj", "timing.ts")}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shorts_registry  # single source of truth for every short
+
+# Derived from the registry (scripts/shorts_registry.py) — kept as NAMES /
+# TS_PER_NAME so the rest of this file is unchanged. To add a short, add one
+# entry there; never patch these dicts by hand (a missed TS_PER_NAME entry
+# used to write timing into the shared file silently).
+NAMES = {n: shorts_registry.const_name(n) for n in shorts_registry.SHORTS}
+TS_PER_NAME = {n: shorts_registry.timing_path(n) for n in shorts_registry.per_short_names()}
 
 
 async def synth_line(text, mp3_path):
@@ -64,6 +66,15 @@ def wav_write(path, audio, sr):
 
 
 def main(names):
+    # Fail BEFORE any synthesis or file write if a name is not in the
+    # registry or its narration file is missing — this is what prevents the
+    # old silent shared-timing corruption.
+    for name in names:
+        shorts_registry.check(name)
+        txt = os.path.join(V7, f"short-{name}.txt")
+        if not os.path.exists(txt):
+            raise SystemExit(f"{name}: missing narration file {txt}")
+
     all_blocks = {}
 
     for name in names:

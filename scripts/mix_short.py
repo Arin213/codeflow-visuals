@@ -1,7 +1,10 @@
-"""V7 shorts — pre-mix. Voice (cloned) + hook bed -> public/short-{name}-mix.wav
-Voice peak 0.90; bed rms = 0.30 x voice rms (~10.5 dB under, hotter than the
-long-form on purpose); +3.0 dB with a soft knee to cancel Remotion's 0.707
-<Audio> attenuation.  Usage: python scripts/mix_short.py dns tcp latency
+"""V7 shorts — pre-mix. Voice (edge-tts, en-US-AndrewNeural) + hook bed ->
+public/short-{name}-mix.wav. Voice peak 0.90; bed rms = 0.20 x voice rms
+(BED_RATIO); +5.5 dB with a soft knee at 0.68 to cancel Remotion's 0.707
+<Audio> attenuation. Shorts are declared in scripts/shorts_registry.py.
+
+Usage: python scripts/mix_short.py dns tcp latency
+       python scripts/make_short.py <name>   # tts -> bed -> mix in one command
 """
 import os, sys, wave
 
@@ -13,6 +16,9 @@ GAIN_DB = 5.5
 KNEE = 0.68
 
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shorts_registry as registry  # noqa: E402
 
 
 def load(p):
@@ -32,6 +38,7 @@ def resample_lin(a, sr_from, sr_to):
 
 
 def main(name):
+    registry.check(name)  # fail before touching any file on an unknown name
     d = os.path.join(V7, "sh", name)
     voice, sr = load(os.path.join(d, "narration.wav"))
     voice = resample_lin(voice, sr, SR)

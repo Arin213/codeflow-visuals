@@ -1,9 +1,12 @@
-"""V7 shorts — the hook bed. Four-on-the-floor @ 100bpm in D minor with a
-sub-bass pulse, offbeat hats, 16th arp, risers into each section, impact on
-the title and a whoosh on every panel cut.  Loudness is set downstream in
-mix_short.py.
+"""V7 shorts — the hook bed. Four-on-the-floor in D minor with a sub-bass
+pulse, offbeat hats, 16th arp, risers into each section, impact on the title
+and a whoosh on every panel cut. Loudness is set downstream in mix_short.py.
+
+Default recipe: 120 BPM. Punch shorts (see scripts/shorts_registry.py):
+128 BPM + clap on 2 and 4 + a four-notes-per-bar hook melody.
 
 Usage: python scripts/synth_bed_short.py dns|tcp|latency
+       python scripts/make_short.py <name>   # tts -> bed -> mix in one command
 """
 import json, os, sys, wave
 
@@ -13,13 +16,12 @@ SR = 48000
 
 import numpy as np
 
-# section cuts, by narration line index
-CUTS = {
-    "dns": [2, 5, 7],
-    "tcp": [2, 6, 8],
-    "latency": [1, 3, 7, 9],
-    "hoist": [2, 3, 5, 7, 8], "sort": [2, 5], "tofixed": [2, 6], "tofixed2": [2, 5], "nan": [2], "coerce": [2, 5], "eq": [1, 3], "remove": [2, 5], "obj": [2, 5],
-}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shorts_registry as registry  # noqa: E402
+
+# Derived from scripts/shorts_registry.py — edit cuts/punch THERE, not here.
+CUTS = {name: registry.cuts(name) for name in registry.SHORTS}
+PUNCH = {name for name in registry.SHORTS if registry.is_punch(name)}
 
 CH = {
     "Dm": [146.83, 174.61, 220.00, 293.66],
@@ -32,9 +34,6 @@ SUB = {"Dm": 73.42, "Bb": 58.27, "F": 87.31, "C": 65.41}
 BPM = 120
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
-
-# shorts that want the harder recipe: 128bpm, claps, a bar-length hook melody
-PUNCH = {"tofixed2", "nan", "obj"}
 
 
 def env(n, atk, rel):
@@ -55,6 +54,7 @@ def add(buf, i0, seg, level):
 
 
 def main(name):
+    registry.check(name)  # fail before touching any file on an unknown name
     global BPM, BEAT, BAR
     if name in PUNCH:
         BPM = 128
