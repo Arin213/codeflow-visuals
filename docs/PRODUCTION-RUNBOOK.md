@@ -42,7 +42,12 @@ card sits near y1245. Scene panels must fade out before the outro frame.
    ```bash
    python scripts/make_short.py <name>            # tts -> bed -> mix
    python scripts/make_short.py <name> --skip-tts # reuse narration (bed+mix)
+   python scripts/make_short.py <name> --dry-run  # print plan, write nothing
    ```
+
+   Existing outputs are overwritten (as with the stages by hand); the run
+   warns listing every file it will replace. `--dry-run` shows the same plan
+   without writing.
 
    Stages individually: `scripts/short_tts.py <name>`,
    `scripts/synth_bed_short.py <name>`, `scripts/mix_short.py <name>`.

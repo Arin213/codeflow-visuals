@@ -1,6 +1,6 @@
 """One-command shorts audio pipeline: tts -> bed -> mix.
 
-    python scripts/make_short.py <name> [--skip-tts] [--skip-bed]
+    python scripts/make_short.py <name> [--skip-tts] [--skip-bed] [--dry-run]
     python scripts/make_short.py obj nan
 
 Runs the three existing stages as subprocesses (scripts/short_tts.py,
@@ -9,6 +9,11 @@ scripts/shorts_registry.py. Pre-checks the name and narration text before
 anything is synthesised, and after each stage verifies its output exists.
 For per-short modules it also verifies the SHARED legacy timing file was not
 touched — the old hand-patched-registry trap.
+
+Existing outputs are overwritten by default (same as running the stages by
+hand); each run prints a warning listing every existing file it is about to
+replace. `--dry-run` prints the plan — stages and outputs, marking which
+files already exist — and writes nothing.
 
 Outputs (unchanged from running the stages by hand):
     scripts/v7/sh/<name>/narration.wav + timing.json
@@ -41,14 +46,38 @@ def must_exist(path, what):
     return os.path.getmtime(path)
 
 
+def planned_outputs(name, flags):
+    """(path, stage) for every file this run would write, in stage order."""
+    d = os.path.join(BASE, "scripts", "v7", "sh", name)
+    outs = []
+    if "--skip-tts" not in flags:
+        outs += [(os.path.join(d, "narration.wav"), "tts"),
+                 (os.path.join(d, "timing.json"), "tts"),
+                 (registry.timing_path(name) or registry.shared_timing_path(), "tts")]
+    if "--skip-bed" not in flags:
+        outs.append((os.path.join(d, "bed.wav"), "bed"))
+    outs.append((os.path.join(BASE, "public", f"short-{name}-mix.wav"), "mix"))
+    return outs
+
+
+def warn_overwrites(name, outs):
+    existing = [p for p, _ in outs if os.path.exists(p)]
+    if existing:
+        print(f"WARNING {name}: overwriting {len(existing)} existing file(s):", file=sys.stderr)
+        for p in existing:
+            print(f"  {p}", file=sys.stderr)
+    else:
+        print(f"  {name}: no existing outputs to overwrite")
+
+
 def main(argv):
     flags = {a for a in argv if a.startswith("--")}
     names = [a for a in argv if not a.startswith("--")]
-    unknown_flags = flags - {"--skip-tts", "--skip-bed"}
+    unknown_flags = flags - {"--skip-tts", "--skip-bed", "--dry-run"}
     if unknown_flags:
         raise SystemExit(f"unknown flag(s): {', '.join(sorted(unknown_flags))}")
     if not names:
-        raise SystemExit("usage: python scripts/make_short.py <name>... [--skip-tts] [--skip-bed]")
+        raise SystemExit("usage: python scripts/make_short.py <name>... [--skip-tts] [--skip-bed] [--dry-run]")
 
     # Pre-check everything before any stage runs.
     for name in names:
@@ -61,6 +90,20 @@ def main(argv):
 
     for name in names:
         print(f"\n######## {name} ########", flush=True)
+        outs = planned_outputs(name, flags)
+
+        if "--dry-run" in flags:
+            stages = [s for s in ("short_tts.py", "synth_bed_short.py", "mix_short.py")
+                      if not (s == "short_tts.py" and "--skip-tts" in flags)
+                      and not (s == "synth_bed_short.py" and "--skip-bed" in flags)]
+            print("  dry-run: would run " + ", ".join(stages))
+            for path, stage in outs:
+                tag = "EXISTS (will overwrite)" if os.path.exists(path) else "new"
+                print(f"  dry-run [{stage}] {tag}: {path}")
+            print("  dry-run: nothing written")
+            continue
+
+        warn_overwrites(name, outs)
         shared_before = os.path.getmtime(shared_ts) if os.path.exists(shared_ts) else None
         d = os.path.join(BASE, "scripts", "v7", "sh", name)
 
