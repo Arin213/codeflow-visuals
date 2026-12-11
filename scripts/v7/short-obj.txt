@@ -1,0 +1,8 @@
+Two empty objects. JavaScript says not equal.
+Same property on both. Still not equal.
+Compare one object to itself. Now it is true.
+Same contents. Different answer. The comparison never looks inside.
+An object is a reference, not a value.
+Each one points at a separate place in memory.
+Triple equals compares the places, not what sits in them.
+Same address, equal. New address, never.

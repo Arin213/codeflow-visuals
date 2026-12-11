@@ -24,7 +24,7 @@ export const ShortObj: React.FC = () => {
       color={CORAL}
       stages={["COMPARE", "ADDRESS", "SAME", "RULE"]}
       marks={[0, 3, 5, 7]}
-      outroFrame={OBJ[OBJ.length - 1].e}
+      outroFrame={OBJ[OBJ.length - 1].e + 18}
     >
       <ObjScenes f={f} L={OBJ} />
     </ShortShell>

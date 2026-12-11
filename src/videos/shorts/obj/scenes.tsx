@@ -24,16 +24,21 @@ const Row: React.FC<{ y: number; h?: number; code: string; result: string; color
 
 export const ObjScenes: React.FC<P> = ({ f, L }) => {
   const l = (i: number) => L[i].s;
+  // Panel 1: all rows visible from frame 0 (thumbnail), but the row being
+  // narrated stays full-strength and the others dim, so the panel moves
+  // with the voice instead of sitting static for 10 seconds.
+  const activeRow = f < l(0) ? -1 : f < l(1) ? 0 : f < l(2) ? 1 : f < l(3) ? 2 : -1;
+  const rowO = (i: number) => (activeRow === -1 || activeRow === i ? 1 : 0.45);
 
   return (
     <>
       {/* ---- panel 1: all three comparisons from frame 0 ---- */}
       <g opacity={clamp01(1 - (f - l(3)) / 10)}>
-        <Label y={262} o={op(f, 0, 8)}>SAME CONTENTS</Label>
+        <Label y={262}>SAME CONTENTS</Label>
 
-        <Row y={300} h={225} code={"{ } === { }"} result={"false"} color={CORAL} o={op(f, 0, 8)} />
-        <Row y={548} h={225} code={'{ a: 1 } === { a: 1 }'} result={"false"} color={CORAL} o={op(f, 4, 8)} />
-        <Row y={796} h={225} code={"o === o"} result={"true"} color={MINT} o={op(f, 0, 8)} />
+        <Row y={300} h={225} code={"{ } === { }"} result={"false"} color={CORAL} o={rowO(0)} />
+        <Row y={548} h={225} code={'{ a: 1 } === { a: 1 }'} result={"false"} color={CORAL} o={rowO(1)} />
+        <Row y={796} h={225} code={"obj === obj"} result={"true"} color={MINT} o={rowO(2)} />
       </g>
 
       {/* ---- panel 2: two addresses ---- */}
@@ -74,13 +79,13 @@ export const ObjScenes: React.FC<P> = ({ f, L }) => {
 
         <g opacity={op(f, l(5) + 4, 10)}>
           <Card x={70} y={320} w={940} h={220} r={28} fill="rgba(94,234,212,0.08)" stroke={`${MINT}55`} />
-          <T x={112} y={428} size={36} fill={ICE} mono>const o = {"{ }"}</T>
+          <T x={112} y={428} size={36} fill={ICE} mono>const obj = {"{ }"}</T>
           <T x={968} y={432} size={48} fill={MINT} mono anchor="end" weight={700}>@1a2</T>
         </g>
 
         <g opacity={op(f, l(5) + 22, 10)}>
           <Card x={70} y={580} w={940} h={200} r={28} fill="rgba(13,32,44,0.9)" stroke="rgba(220,231,240,0.16)" />
-          <T x={112} y={690} size={48} fill={ICE} mono>o === o</T>
+          <T x={112} y={690} size={48} fill={ICE} mono>obj === obj</T>
           <T x={968} y={694} size={56} fill={MINT} mono anchor="end" weight={700}>true</T>
         </g>
 
@@ -89,7 +94,7 @@ export const ObjScenes: React.FC<P> = ({ f, L }) => {
       </g>
 
       {/* ---- panel 4: the payoff ---- */}
-      <g opacity={panelOp(f, l(7) - 8, 816)}>
+      <g opacity={panelOp(f, l(7) - 8, L[L.length - 1].e + 10)}>
         <Label y={262} color={ICE} o={op(f, l(7) - 8, 10)}>ONE RULE</Label>
 
         <g opacity={op(f, l(7) - 4, 10)}>
