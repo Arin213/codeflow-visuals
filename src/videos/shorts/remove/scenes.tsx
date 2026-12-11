@@ -5,16 +5,13 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Arrow, Card, Check, clamp01, Label, op, Row as SharedRow, T } from "../../video-7-shorts/parts";
+import { Arrow, Card, Check, clamp01, Label, op, Row as SharedRow, T, makePanelOp } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
+
+const panelOp = makePanelOp(10, 10);
 
 type P = { f: number; L: Line[] };
 
-const panelOp = (f: number, from: number, to?: number) => {
-  const a = op(f, from, 10);
-  if (to === undefined) return a;
-  return a * (1 - clamp01((f - to) / 10));
-};
 
 
 /* one array slot */

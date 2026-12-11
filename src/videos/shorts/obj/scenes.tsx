@@ -5,16 +5,13 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Card, clamp01, Label as SharedLabel, Note, op, Row as SharedRow, T } from "../../video-7-shorts/parts";
+import { Card, clamp01, Label as SharedLabel, Note, op, Row as SharedRow, T, makePanelOp } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
+
+const panelOp = makePanelOp(10, 8);
 
 type P = { f: number; L: Line[] };
 
-const panelOp = (f: number, from: number, to?: number) => {
-  const a = op(f, from, 10);
-  if (to === undefined) return a;
-  return a * (1 - clamp01((f - to) / 8));
-};
 
 const Label: React.FC<{ y: number; children: React.ReactNode; color?: string; o?: number }> = (p) => (
   <SharedLabel size={26} {...p} />

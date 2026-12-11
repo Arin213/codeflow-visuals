@@ -4,17 +4,13 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Card, clamp01, Label, op, Row as SharedRow, T } from "../../video-7-shorts/parts";
+import { Card, clamp01, Label, op, Row as SharedRow, T, makePanelOp } from "../../video-7-shorts/parts";
 import { CORAL, GOLD, ICE, MINT, MUTED } from "../../video-7-http/lesson";
+
+const panelOp = makePanelOp(10, 8);
 
 type P = { f: number; L: Line[] };
 
-const panelOp = (f: number, from: number, to?: number) => {
-  const a = op(f, from, 10);
-  if (to === undefined) return a;
-  const b = clamp01((f - to) / 8);
-  return a * (1 - b);
-};
 
 
 const Row: React.FC<{ y: number; code: string; result?: string; color?: string; o?: number; h?: number; size?: number }> = (p) => (

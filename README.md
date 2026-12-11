@@ -235,6 +235,7 @@ no mid-sentence cold opens.
 - `src/` — Animation components and video composition
 - `public/` — Narration audio
 - `renders/` — Local rendered video output (not tracked by Git)
+- `docs/PRODUCTION-RUNBOOK.md` — current shorts pipeline: shared shell/primitives in `src/videos/video-7-shorts/parts.tsx`, single audio registry in `scripts/shorts_registry.py`, one-command `python scripts/make_short.py <name>`
 
 ## Run Locally
 

@@ -16,6 +16,20 @@ export const H = 1920;
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export const op = (f: number, at: number, dur = 12) => clamp01((f - at) / Math.max(1, dur));
+
+/** Fade a panel in at `from`, out at `to`. inDur/fadeDur preserve the per-short
+ *  variants that used to be copied into every scenes.tsx (12/10, 10/10, 10/8). */
+export const panelOp = (f: number, from: number, to?: number, inDur = 12, fadeDur = 10) => {
+  const a = op(f, from, inDur);
+  if (to === undefined) return a;
+  return a * (1 - clamp01((f - to) / fadeDur));
+};
+
+/** Bind a short's fade durations once: const panelOp = makePanelOp(10, 8); */
+export const makePanelOp =
+  (inDur: number, fadeDur: number) =>
+  (f: number, from: number, to?: number) =>
+    panelOp(f, from, to, inDur, fadeDur);
 export const ease = (t: number) => 1 - Math.pow(1 - clamp01(t), 3);
 
 /* ---------------- frame ---------------- */

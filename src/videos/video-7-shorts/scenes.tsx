@@ -5,18 +5,11 @@
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
-import { Arrow, Card, Check, clamp01, ease, op, Packet, Pill, T, Wrap } from "./parts";
+import { Arrow, Card, Check, clamp01, ease, op, Packet, panelOp, Pill, T, Wrap } from "./parts";
 import { CORAL, GOLD, ICE, MINT, MUTED, SKY } from "../video-7-http/lesson";
 
 type P = { f: number; L: Line[] };
 
-/* fade a panel in at a line, out when the next one lands */
-const panelOp = (f: number, from: number, to?: number) => {
-  const a = op(f, from, 12);
-  if (to === undefined) return a;
-  const b = clamp01((f - to) / 10);
-  return a * (1 - b);
-};
 
 /* ---------------- shared bits ---------------- */
 const Box: React.FC<{ x: number; y: number; w: number; h: number; label: string; sub?: string; color?: string; o?: number }> = ({
