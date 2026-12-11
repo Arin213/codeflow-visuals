@@ -172,7 +172,7 @@ SHORTS = {
             "reference, so every literal is a new address in memory. Same "
             "contents, two addresses, never equal. Same address twice, "
             "always equal.\n\n"
-            "https://youtu.be/nCYVQAjyrV0"
+            "https://youtu.be/-JOqn12j-08"
         ),
     },
 }
