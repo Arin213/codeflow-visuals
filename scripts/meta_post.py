@@ -200,7 +200,7 @@ SHORTS = {
             "NoSQL stores flexible documents fetched in one trip. Pick "
             "SQL when connections matter, NoSQL when the shape keeps "
             "changing.\n\n"
-            "https://youtu.be/EkVPvp-aB_k"
+            "https://youtu.be/H1M7ske7YTI"
         ),
     },
 }

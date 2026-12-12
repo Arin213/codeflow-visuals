@@ -1,8 +1,7 @@
 /* ==================================================================
- * SHORT — SQL vs NoSQL (Peter-pattern test #2).
- * Everything changed vs the dark shorts: cream paper background,
- * white cards, dark ink text, mellow 120 BPM bed, AvaNeural voice.
- * Frame-0 hook, numbered sections, verdict ending.
+ * SHORT — SQL vs NoSQL (Peter-pattern test #2, REWORKED).
+ * Dark channel theme: dark cards, light ink, 128 BPM punch bed,
+ * Voicebox (Aiden) narration. Frame-0 hook, sections, verdict.
  * ================================================================== */
 import React from "react";
 import type { Line } from "./timing";
@@ -12,13 +11,13 @@ type P = { f: number; L: Line[] };
 
 const panelOp = makePanelOp(10, 8);
 
-const INK = "#20303E";
-const MUT = "#5F6B76";
-const SQLC = "#0B6E5D";
-const NOSQLC = "#9A6B0F";
-const RED = "#B3402A";
-const CARD_FILL = "rgba(255,255,255,0.92)";
-const CARD_STROKE = "rgba(32,48,62,0.18)";
+const INK = "#DCE7F0";
+const MUT = "#7C8B99";
+const SQLC = "#2FBF8F";
+const NOSQLC = "#E8B33D";
+const RED = "#F97066";
+const CARD_FILL = "rgba(13,32,44,0.9)";
+const CARD_STROKE = "rgba(220,231,240,0.16)";
 
 const LightCard: React.FC<{ y: number; h: number; lines: string[]; head?: string; headColor?: string; o?: number }> = ({
   y, h, lines, head, headColor = INK, o = 1,
@@ -38,7 +37,6 @@ export const SqlScenes: React.FC<P> = ({ f, L }) => {
 
   return (
     <>
-      <rect x={0} y={0} width={1080} height={1920} fill="#F4EFE3" />
 
       {/* ---- hook ---- */}
       <g opacity={clamp01(1 - (f - l(2)) / 10)}>

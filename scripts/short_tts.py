@@ -1,9 +1,10 @@
 """V7 shorts — narration per line with exact timing.
 
-Voice comes from the registry entry: a plain edge-tts voice name, or
-"gemini:<VoiceName>" for Google AI Studio (Gemini) TTS, which needs
-GEMINI_API_KEY in the env. Default (no voice field) is edge-tts
- en-US-AndrewNeural at +4%, the long-form voice.
+Voice comes from the registry entry: a plain edge-tts voice name,
+"gemini:<VoiceName>" for Google AI Studio (Gemini) TTS (needs
+GEMINI_API_KEY in the env), or "voicebox:<ProfileName>" for the local
+Voicebox server (127.0.0.1:17493, auto-started if down). Default (no
+voice field) is edge-tts en-US-AndrewNeural at +4%, the long-form voice.
 
 Each LINE is synthesised separately, so boundaries are exact; lines are then
 concatenated with a short breath gap to scripts/v7/sh/{name}/narration.wav.
@@ -45,6 +46,9 @@ TS_PER_NAME = {n: shorts_registry.timing_path(n) for n in shorts_registry.per_sh
 async def synth_line(text, mp3_path, voice=None):
     if voice and voice.startswith("gemini:"):
         synth_gemini_line(text, voice.split(":", 1)[1], mp3_path)
+        return
+    if voice and voice.startswith("voicebox:"):
+        synth_voicebox_line(text, voice.split(":", 1)[1], mp3_path)
         return
     import edge_tts
     c = edge_tts.Communicate(text, voice or VOICE, rate=RATE)
@@ -92,6 +96,81 @@ def synth_gemini_line(text, voice_name, wav24_path):
     wf.close()
 
 
+VOICEBOX_URL = "http://127.0.0.1:17493"
+VOICEBOX_EXE = r"C:\Program Files\Voicebox\voicebox-server.exe"
+_VB_PROFILES = {}
+
+
+def _voicebox_up():
+    try:
+        import requests
+        return requests.get(VOICEBOX_URL + "/health", timeout=3).status_code == 200
+    except Exception:
+        return False
+
+
+def _voicebox_ensure_server():
+    """Local Voicebox FastAPI server. If it is down, start it headless with
+    the app's real data dir and wait for /health (torch import takes ~1 min).
+    NOTE the flag is --data-dir (hyphen); --data_dir exits 2."""
+    if _voicebox_up():
+        return
+    appdata = os.path.join(os.environ.get("APPDATA", ""), "sh.voicebox.app")
+    subprocess.Popen(
+        [VOICEBOX_EXE, "--host", "127.0.0.1", "--port", "17493",
+         "--data-dir", appdata],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(60):
+        time.sleep(2)
+        if _voicebox_up():
+            return
+    raise RuntimeError("Voicebox server did not come up on 127.0.0.1:17493")
+
+
+def synth_voicebox_line(text, profile_name, wav_path):
+    """Voicebox (local) TTS: one line -> wav on disk (24 kHz PCM natively;
+    the caller converts to 48 kHz via mp3_to_wav). /generate auto-loads the
+    profile's model — do NOT call /models/load (its model_size param maps to
+    the wrong model and 500s). Status replies are SSE, so extract the last
+    "status" with a regex. Engine must be the preset's own engine
+    (Aiden=qwen_custom_voice, jessica=kokoro); anything else 400s."""
+    import requests
+    _voicebox_ensure_server()
+    if profile_name not in _VB_PROFILES:
+        profiles = requests.get(VOICEBOX_URL + "/profiles", timeout=30).json()
+        _VB_PROFILES.update({p["name"]: p for p in profiles})
+    profile = _VB_PROFILES.get(profile_name)
+    if not profile:
+        raise RuntimeError(f"Voicebox profile {profile_name!r} not found; "
+                           f"known: {sorted(_VB_PROFILES)}")
+    engine = profile.get("preset_engine") or profile.get("default_engine") or "kokoro"
+    body = {"profile_id": profile["id"], "text": text, "language": "en",
+            "engine": engine}
+    if engine == "qwen_custom_voice":
+        body["model_size"] = "1.7B"
+    r = requests.post(VOICEBOX_URL + "/generate", json=body, timeout=120)
+    r.raise_for_status()
+    gen_id = r.json()["id"]
+    import re
+    status = None
+    for _ in range(200):  # ~10 min cap per line (first line loads the model)
+        time.sleep(3)
+        raw = requests.get(f"{VOICEBOX_URL}/generate/{gen_id}/status",
+                           timeout=30).text
+        m = re.findall(r'"status"\s*:\s*"([^"]+)"', raw)
+        status = m[-1] if m else status
+        if status == "completed":
+            break
+        if status in ("failed", "error"):
+            raise RuntimeError(f"Voicebox generation {gen_id} {status}: {raw[-400:]}")
+    if status != "completed":
+        raise RuntimeError(f"Voicebox generation {gen_id} timed out, last status={status}")
+    audio = requests.get(f"{VOICEBOX_URL}/audio/{gen_id}", timeout=120)
+    audio.raise_for_status()
+    with open(wav_path, "wb") as f:
+        f.write(audio.content)
+
+
 def mp3_to_wav(mp3_path, wav_path):
     subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y",
                     "-i", mp3_path, "-ac", "1", "-ar", str(SR), wav_path], check=True)
@@ -135,7 +214,7 @@ def main(names):
             a = None
             voice = shorts_registry.SHORTS[name].get("voice")
             cached = os.path.join(d, f"line{i:02d}.wav")
-            if voice and voice.startswith("gemini:") and os.path.exists(cached):
+            if voice and (voice.startswith("gemini:") or voice.startswith("voicebox:")) and os.path.exists(cached):
                 wf = wave.open(cached, "rb")
                 a = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
                 wf.close()
