@@ -97,3 +97,16 @@ link lives in the bio.
 Why DNS first: it is the strongest of the five on YouTube (72 views in 90
 minutes). Start the account with the one that already proved it travels.
 
+---
+
+# Shorts continued — Dec 13–15
+
+Post at **20:30 NPT** on TikTok. No links in captions — channel link in bio.
+Files in `out/` (hosted copies in `docs/assets/`).
+
+| Date | File | Caption |
+|---|---|---|
+| Sun Dec 13 | `short-obj.mp4` | Two objects. Same contents. Not equal. Here is why 🪝 #javascript #webdev #coding #learntocode #programming |
+| Mon Dec 14 | `short-jsts.mp4` | Same code. JavaScript runs the bug, TypeScript stops it 🔒 #javascript #typescript #webdev #coding #learntocode |
+| Tue Dec 15 | `short-sql.mp4` | Same app, two databases. One forces a shape, one adapts 🗄️ #sql #nosql #database #webdev #coding |
+
