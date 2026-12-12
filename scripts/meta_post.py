@@ -21,6 +21,7 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -289,10 +290,26 @@ def ig_publish(name, tok, test_only=False):
     return p.get("id")
 
 
-def fb_publish(name, tok, test_only=False):
+def fb_publish(name, tok, test_only=False, scheduled_epoch=None):
     s = SHORTS[name]
     ptok = page_token(tok)
     url = f"{BASE}/{s['file']}"
+
+    if scheduled_epoch:
+        # video_reels finish rejects scheduled_publish_time ("must have a
+        # scheduled time in the future" even for a correct epoch, and a
+        # draft+scheduled conflict with published=false). The classic Page
+        # /videos endpoint with file_url schedules reliably.
+        res = check(
+            f"{PAGE_ID}/videos",
+            token=ptok,
+            file_url=url,
+            description=s["fb"],
+            published="false",
+            scheduled_publish_time=str(int(scheduled_epoch)),
+        )
+        print("scheduled fb video", res.get("id"), "->", int(scheduled_epoch))
+        return res.get("id")
 
     start = check(f"{PAGE_ID}/video_reels", token=ptok, upload_phase="start")
     vid, upload_url = start["video_id"], start["upload_url"]
@@ -399,6 +416,13 @@ def main():
         sys.exit(__doc__)
     names = list(SHORTS) if args[1] == "all" else [args[1]]
     test_only = "--test" in args
+    scheduled_epoch = None
+    if "--at" in args:
+        raw = args[args.index("--at") + 1]
+        npt = timezone(timedelta(hours=5, minutes=45))
+        dt = datetime.strptime(raw, "%Y-%m-%d %H:%M").replace(tzinfo=npt)
+        scheduled_epoch = dt.timestamp()
+        print(f"scheduled for {raw} NPT (epoch {int(scheduled_epoch)})")
     for n in names:
         if n not in SHORTS:
             sys.exit(f"unknown short {n}; pick from {', '.join(SHORTS)}")
@@ -406,7 +430,7 @@ def main():
         if cmd == "ig":
             ig_publish(n, tok, test_only)
         else:
-            fb_publish(n, tok, test_only)
+            fb_publish(n, tok, test_only, scheduled_epoch)
         time.sleep(2)
 
 
